@@ -348,9 +348,13 @@ def _gone(pid: int, seconds: float = 5.0) -> bool:
             os.kill(pid, 0)
         except ProcessLookupError:
             return True
-        status = Path(f"/proc/{pid}/status")
-        if status.exists() and "State:\tZ" in status.read_text():
-            return True
+        try:
+            if "State:\tZ" in Path(f"/proc/{pid}/status").read_text():
+                return True
+        except ProcessLookupError:
+            return True  # reaped between opening the file and reading it
+        except FileNotFoundError:
+            pass  # no /proc (macOS), or just reaped: the next kill tells
         time.sleep(0.05)
     return False
 
