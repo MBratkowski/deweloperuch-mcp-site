@@ -23,7 +23,7 @@
     {
       "description": "Szukaj inwestycji w mieście albo po nazwie (w całej Polsce).",
       "name": "investments search",
-      "usage": "deweloperuch investments search [OPTIONS] [CITY]"
+      "usage": "deweloperuch investments search [OPTIONS] [[CITY]]"
     },
     {
       "description": "Znajdź miasta, dzielnice i ulice; podaje slug miasta do `offers search`.",
@@ -71,6 +71,11 @@
       "usage": "deweloperuch stats market [OPTIONS] {CITY}"
     },
     {
+      "description": "Pokaż, ile jest obiektów najmu krótkoterminowego w Polsce, powiecie, mieście albo dzielnicy, jak zmieniała się ich liczba i gdzie jest ich najwięcej.",
+      "name": "stats rentals",
+      "usage": "deweloperuch stats rentals [OPTIONS] {location}"
+    },
+    {
       "description": "Pokaż ceny transakcyjne mieszkań (RCN) w mieście, miesiąc po miesiącu albo kwartałami.",
       "name": "stats transactions",
       "usage": "deweloperuch stats transactions [OPTIONS] {CITY}"
@@ -91,5 +96,5 @@
       "usage": "deweloperuch valuation estimate [OPTIONS]"
     }
   ],
-  "version": "0.2.0"
+  "version": "0.3.0"
 }
