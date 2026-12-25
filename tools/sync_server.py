@@ -10,7 +10,8 @@ deweloperuch-mcp==<version>``) and asks it only for
 ``initialize``, ``tools/list`` and ``prompts/list``: no tool is called, so nothing reaches
 deweloperuch.pl. Writes version.json, mcp_tools.json (the tools with the server's name and
 instructions), mcp_prompts.json and cli_commands.json. CLI metadata is inspected in the same
-pinned package environment without executing command callbacks. The files have sorted keys, except
+pinned package environment without executing command callbacks. The release's dependencies are
+resolved as of its upload to PyPI, so a pinned release gives the same files on any day. The files have sorted keys, except
 the ``properties`` of a JSON Schema, which keep the server's parameter order (the order of the
 docs' parameter tables); commands are sorted by name; two-space indentation; no timestamps.
 """
@@ -20,6 +21,7 @@ import asyncio
 import json
 import subprocess
 import sys
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 from urllib.request import Request, urlopen
@@ -27,19 +29,38 @@ from urllib.request import Request, urlopen
 from tools.release import PACKAGE, ROOT, SERVER_DIR, BuildError, Release, pinned_version, validate_cli
 
 PYPI_URL = f"https://pypi.org/pypi/{PACKAGE}/json"
+RELEASE_URL = f"https://pypi.org/pypi/{PACKAGE}/{{version}}/json"
 # Use the same public source as latest_version and revalidate just-published releases.
 UVX_OPTIONS = ("--no-config", "--index", "https://pypi.org/simple", "--index-strategy", "first-index", "--refresh-package", PACKAGE)
 
 
-def latest_version() -> str:
-    request = Request(PYPI_URL, headers={"Accept": "application/json"})
+def read_pypi(url: str) -> dict:
+    request = Request(url, headers={"Accept": "application/json"})
     with urlopen(request, timeout=30) as response:
-        return json.load(response)["info"]["version"]
+        return json.load(response)
 
 
-def read_cli(version: str) -> tuple[dict, ...]:
+def latest_version() -> str:
+    return read_pypi(PYPI_URL)["info"]["version"]
+
+
+def released_at(version: str) -> str:
+    """The moment just after the last file of ``version`` was uploaded to PyPI, for uv's
+    ``--exclude-newer`` (exclusive). Later releases of the dependencies word the usage lines
+    and schemas differently, which would change the files of an unchanged pin."""
+    uploads = [datetime.fromisoformat(file["upload_time_iso_8601"]) for file in read_pypi(RELEASE_URL.format(version=version))["urls"]]
+    if not uploads:
+        raise BuildError(f"{PACKAGE} {version} has no files on PyPI")
+    return (max(uploads) + timedelta(seconds=1)).isoformat()
+
+
+def uvx_options(cutoff: str) -> tuple[str, ...]:
+    return (*UVX_OPTIONS, "--exclude-newer", cutoff)
+
+
+def read_cli(version: str, cutoff: str) -> tuple[dict, ...]:
     """Inspect the pinned CLI in its own environment, without calling a command."""
-    command = ["uvx", *UVX_OPTIONS, "--from", f"{PACKAGE}=={version}", "python", "-I", str(Path(__file__).with_name("export_cli.py"))]
+    command = ["uvx", *uvx_options(cutoff), "--from", f"{PACKAGE}=={version}", "python", "-I", str(Path(__file__).with_name("export_cli.py"))]
     try:
         done = subprocess.run(command, capture_output=True, text=True, encoding="utf-8", timeout=120)
     except subprocess.TimeoutExpired as error:
@@ -60,7 +81,8 @@ async def read_release(version: str | None = None) -> Release:
     from mcp import Client, StdioServerParameters
 
     version = version or latest_version()
-    server = StdioServerParameters(command="uvx", args=[*UVX_OPTIONS, f"{PACKAGE}=={version}"])
+    cutoff = released_at(version)
+    server = StdioServerParameters(command="uvx", args=[*uvx_options(cutoff), f"{PACKAGE}=={version}"])
     async with Client(server) as client:
         tools, prompts, cursor = [], [], None
         while True:
@@ -84,7 +106,7 @@ async def read_release(version: str | None = None) -> Release:
         prompts=tuple(prompt.model_dump(**options) for prompt in prompts),
         name=info.name if info else "",
         instructions=instructions or "",
-        cli_commands=read_cli(version),
+        cli_commands=read_cli(version, cutoff),
     )
 
 
