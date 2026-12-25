@@ -107,19 +107,19 @@ def test_a_release_with_another_tool_and_prompt_changes_every_count(site: Path, 
     for path, page in (("index.html", index), ("docs/index.html", docs)):
         old, new = read_written_facts(read(ROOT, path)), read_written_facts(page)
         assert len(new.tool_counts) == len(old.tool_counts) > 0, path
-        assert {count for _, count in new.tool_counts} == {14}, path
+        assert {count for _, count in new.tool_counts} == {15}, path
         assert len(new.prompt_counts) == len(old.prompt_counts), path
         assert {count for _, count in new.prompt_counts} <= {5}, path
     facts = read_page_facts(index)
-    assert set(facts.tool_counts) == {14} and facts.prompt_counts == (5,)
-    assert facts.group_counts == {"offers": 6, "rcn": 4, "official": 1, "helpers": 3}
+    assert set(facts.tool_counts) == {15} and facts.prompt_counts == (5,)
+    assert facts.group_counts == {"offers": 6, "rcn": 4, "official": 1, "rentals": 1, "helpers": 3}
     assert "search_parcels" in facts.dane_rows[0]
     assert "Znajdź działkę" in facts.prompt_titles
     text = squash(parse(index).text())
-    assert "Dostajesz 14 narzędzi i 5 gotowych promptów." in text
+    assert "Dostajesz 15 narzędzi i 5 gotowych promptów." in text
     assert "Pięć gotowych promptów prowadzi model krok po kroku." in text
     assert 'id="tool-search_parcels"' in docs and "<code>znajdz_dzialke</code>" in docs
-    assert "deweloperuch-mcp daje im 14 narzędzi" in docs
+    assert "deweloperuch-mcp daje im 15 narzędzi" in docs
 
 
 def test_a_new_tool_stops_the_build_with_its_name(site: Path, saved: Release, capsys: pytest.CaptureFixture[str]) -> None:

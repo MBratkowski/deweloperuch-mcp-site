@@ -30,6 +30,7 @@ ALL_TOOLS = frozenset({
     "search_locations", "search_offers", "get_offer", "search_investments", "get_investment",
     "search_developers", "get_developer", "get_market_statistics", "get_transaction_statistics",
     "rank_locations", "get_building", "estimate_property_value", "get_government_statistics",
+    "get_short_term_rentals",
 })
 PROMPT_TITLES = frozenset({"Znajdź mieszkanie", "Oceń ofertę", "Prześwietl dewelopera", "Porównaj miasta"})
 
@@ -102,9 +103,9 @@ def test_check_all_puts_a_new_release_first(release: Release) -> None:
 
 def test_page_facts_are_read_from_the_markers(index_html: str) -> None:
     page = read_page_facts(index_html)
-    assert page.tool_counts and set(page.tool_counts) == {13}
+    assert page.tool_counts and set(page.tool_counts) == {14}
     assert page.prompt_counts == (4,)
-    assert page.group_counts == {"offers": 5, "rcn": 4, "official": 1, "helpers": 3}
+    assert page.group_counts == {"offers": 5, "rcn": 4, "official": 1, "rentals": 1, "helpers": 3}
     assert frozenset(page.prompt_titles) == PROMPT_TITLES
     assert frozenset().union(*page.dane_rows) == ALL_TOOLS
 
@@ -119,7 +120,7 @@ def test_compare_names_new_tool(index_html: str, release: Release) -> None:
     messages = compare(read_page_facts(index_html), with_tools(release, add=("search_parcels",)))
     assert any("search_parcels" in m and "no group" in m for m in messages)
     assert any("search_parcels" in m and "Dane section misses" in m for m in messages)
-    assert any("tool-count 13" in m and "14 tools" in m for m in messages)
+    assert any("tool-count 14" in m and "15 tools" in m for m in messages)
 
 
 def test_compare_names_removed_tool(index_html: str, release: Release) -> None:
@@ -153,21 +154,21 @@ def test_compare_reports_missing_markers(release: Release) -> None:
 def test_written_counts_and_versions(release: Release) -> None:
     release = dataclasses.replace(release, version="1.2.3")
     html = (
-        "<p>Dostajesz 14 narzędzi i Pięć gotowych promptów.</p>"
+        "<p>Dostajesz 13 narzędzi i Pięć gotowych promptów.</p>"
         "<p>Pobierz deweloperuch-mcp-0.1.0.mcpb albo uvx deweloperuch-mcp==0.1.0.</p>"
         "<p>Parametry (13), krok 4, cztery kroki.</p>"
     )
     written = read_written_facts(html)
-    assert written.tool_counts == (("14 narzędzi", 14),)
+    assert written.tool_counts == (("13 narzędzi", 13),)
     assert written.prompt_counts == (("Pięć gotowych promptów", 5),)
     assert [v for _, v in written.versions] == ["0.1.0", "0.1.0"]
     messages = compare_written("page", written, release)
     assert len(messages) == 4
-    assert any("'14 narzędzi'" in m and "13 tools" in m for m in messages)
+    assert any("'13 narzędzi'" in m and "14 tools" in m for m in messages)
 
 
 def test_written_facts_ignore_scripts(release: Release) -> None:
-    written = read_written_facts("<script>const s = '99 narzędzi';</script><p>13 narzędzi</p>")
+    written = read_written_facts("<script>const s = '99 narzędzi';</script><p>14 narzędzi</p>")
     assert compare_written("page", written, release) == []
 
 
@@ -190,7 +191,7 @@ def test_compare_snapshots_ignores_fields_the_docs_do_not_show(tools_json: dict,
 def test_docs_build_detects_stale_output(index_html: str, release: Release) -> None:
     docs_html = read("docs/index.html")
     assert check_docs_build(docs_html, index_html, release) == []
-    assert check_docs_build(docs_html.replace("13 narzędzi", "12 narzędzi", 1), index_html, release)
+    assert check_docs_build(docs_html.replace("14 narzędzi", "12 narzędzi", 1), index_html, release)
     stale = index_html.replace(docs_renderer.agent_block(), docs_renderer.agent_block().replace("Na skróty", "Skrót"))
     assert stale != index_html
     assert any("index.html differs" in m for m in check_docs_build(docs_html, stale, release))
@@ -277,7 +278,7 @@ def test_main_pinned_reports_page_inconsistency(tmp_path: Path, capsys: pytest.C
     shutil.copytree(ROOT / "data", tmp_path / "data")
     shutil.copytree(ROOT / "docs", tmp_path / "docs")
     shutil.copytree(ROOT / "tools/templates", tmp_path / "tools/templates")
-    (tmp_path / "index.html").write_text(read("index.html").replace("13 narzędzi", "12 narzędzi", 1), encoding="utf-8")
+    (tmp_path / "index.html").write_text(read("index.html").replace("14 narzędzi", "12 narzędzi", 1), encoding="utf-8")
 
     assert check_facts.main(["--pinned"], root=tmp_path) == 1
     assert "'12 narzędzi'" in capsys.readouterr().out

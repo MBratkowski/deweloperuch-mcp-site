@@ -38,12 +38,16 @@ GROUPS = (
     Group("official", "Statystyki GUS i NBP", "GUS i NBP", "Oficjalne dane: ceny, mieszkania oddane, wynagrodzenia, bezrobocie.", (
         (("get_government_statistics",), "Oficjalne szeregi czasowe dla Polski, grup największych miast albo miasta na prawach powiatu: ceny mieszkań, mieszkania oddane, wynagrodzenia i bezrobocie."),
     )),
+    Group("rentals", "Najem krótkoterminowy", "Najem", "Ile jest obiektów na wynajem na doby i jak zmienia się ich liczba. Bez cen, obłożenia i przychodów.", (
+        (("get_short_term_rentals",), "Liczba obiektów w Polsce, powiecie, mieście albo dzielnicy, jej zmiana w czasie i ranking miejsc. Bez cen za noc, obłożenia i przychodów."),
+    )),
     Group("helpers", "Narzędzia pomocnicze", "Pomocnicze", "Zamieniają nazwy miejsc i deweloperów na identyfikatory i dają profil dewelopera.", (
         (("search_locations", "search_developers", "get_developer"), "Narzędzia pomocnicze: zamieniają nazwę miasta albo dewelopera na identyfikator i dają profil dewelopera."),
     )),
 )
-# The landing's Dane section: one list per kind of price; the helpers share the last one.
-DANE_LISTS = (("dane-offers", ("offers",)), ("dane-rcn", ("rcn",)), ("dane-official", ("official", "helpers")))
+# The landing's Dane section: one list per kind of price, where the helpers share the third,
+# and one for the rentals, which are counts and not prices.
+DANE_LISTS = (("dane-offers", ("offers",)), ("dane-rcn", ("rcn",)), ("dane-official", ("official", "helpers")), ("dane-rentals", ("rentals",)))
 # The prompt the landing's demo sidebar highlights: the demo is a search.
 DEMO_PROMPT = "znajdz_mieszkanie"
 

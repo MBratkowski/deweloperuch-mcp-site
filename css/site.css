@@ -141,6 +141,7 @@ a:hover { color: var(--accent-text); }
 .theme-offers { --theme: var(--offers); --theme-text: var(--offers-text); }
 .theme-rcn { --theme: var(--rcn); --theme-text: var(--rcn-text); }
 .theme-official { --theme: var(--official); --theme-text: var(--official-text); }
+.theme-rentals { --theme: var(--accent); --theme-text: var(--accent-text); }
 .theme-helpers { --theme: var(--accent); --theme-text: var(--accent-text); }
 .text-accent { color: var(--accent); }
 .text-accent-soft { color: var(--accent-text); }
