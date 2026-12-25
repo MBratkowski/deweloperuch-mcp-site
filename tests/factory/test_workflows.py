@@ -34,6 +34,9 @@ ENV_SCRUB = "CLAUDE_CODE_SUBPROCESS_ENV_SCRUB"
 # Playwright image has none, so the agent jobs in that image install this one from npm and pass its
 # path (the first QA dry run). Re-pin it with the action.
 AGENT_BUN = "bun@1.3.14"
+# What bubblewrap needs in a container: SYS_ADMIN for its namespaces, and neither Docker's seccomp
+# profile (no pivot_root) nor its AppArmor profile (no mount). Less than --privileged.
+SANDBOX_OPTIONS = "--ipc=host --cap-add=SYS_ADMIN --security-opt seccomp=unconfined --security-opt apparmor=unconfined"
 SETUP_UV = "astral-sh/setup-uv"
 # v10.2.0, the tag validate.yml uses, by the commit it names (D39): a moved tag cannot change what
 # runs next to a write token or the App token.
@@ -366,6 +369,30 @@ def test_agent_steps_scrub_the_environment_of_their_subprocesses() -> None:
     for path, workflow, name, job, step in _agent_steps():
         env = {**(workflow.get("env") or {}), **(job.get("env") or {}), **(step.get("env") or {})}
         assert str(env.get(ENV_SCRUB)) == "1", f"{path.name}: job {name} does not set {ENV_SCRUB}=1"
+
+
+def test_agent_jobs_install_and_try_the_sandbox_first() -> None:
+    seen = set()
+    for path, _, name, job, step in _agent_steps():
+        seen.add((path.name, name))
+        where = f"{path.name}: job {name}"
+        before = job["steps"][: job["steps"].index(step)]
+        sandbox = [s["run"] for s in before if s.get("name") == "Install the agent's sandbox"]
+        assert len(sandbox) == 1, f"{where} does not install the agent's sandbox"
+        assert "bubblewrap" in sandbox[0] and "\nbwrap " in sandbox[0], f"{where} does not try bubblewrap"
+        if "container" in job:
+            assert job["container"]["options"] == SANDBOX_OPTIONS, f"{where}: bubblewrap cannot start in this container"
+        else:
+            assert "kernel.apparmor_restrict_unprivileged_userns=0" in sandbox[0], f"{where}: AppArmor refuses bubblewrap"
+    assert seen == {("factory-qa.yml", "triage"), ("factory-fix.yml", "fix"), ("factory-review.yml", "review")}
+
+
+def test_only_agent_jobs_loosen_their_container() -> None:
+    agents = {(path.name, name) for path, _, name, _, _ in _agent_steps()}
+    for path in _workflow_files():
+        for name, job in load_yaml(path)["jobs"].items():
+            if "container" in job and (path.name, name) not in agents:
+                assert job["container"].get("options") == "--ipc=host", f"{path.name}: job {name} loosens its container"
 
 
 def test_agent_steps_in_the_playwright_image_bring_their_own_bun() -> None:
