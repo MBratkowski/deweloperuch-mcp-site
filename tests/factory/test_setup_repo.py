@@ -33,7 +33,7 @@ def test_ruleset_payload():
     ]
     rules = {rule["type"]: rule for rule in payload["rules"]}
     pull = rules["pull_request"]["parameters"]
-    assert pull["required_approving_review_count"] == 1
+    assert pull["required_approving_review_count"] == 0
     assert pull["dismiss_stale_reviews_on_push"] is True
     checks = rules["required_status_checks"]["parameters"]
     assert checks["strict_required_status_checks_policy"] is True

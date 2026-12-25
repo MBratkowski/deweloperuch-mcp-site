@@ -21,7 +21,7 @@ Every setup subcommand is a dry run unless you pass `--apply`. Run them from the
 6. **Review the ruleset, then apply it.**
    - `python3 -m tools.factory.setup_repo ruleset` prints the ruleset `main (factory)` it would create, with the required check names read from the latest successful Check run on `main`.
    - Run `ruleset --apply` only after you approve the printed ruleset. Repository admins keep the bypass, so you can still merge your own work.
-7. **Confirm the reviewer approval counts (spec risk).** Open a test pull request and let `github-actions[bot]` approve it. Check that the approval satisfies the "1 approval" rule. If it does not, the fallback is a second GitHub App used only as the reviewer.
+7. **The reviewer approval.** The ruleset requires no approval, so that you can merge your own pull requests once Check is green. The factory still needs one: the merger merges only a head that `github-actions[bot]` approved (`tools/factory/merge.py`).
 8. **Allow squash merges only for factory pull requests.** In the repository settings (Pull Requests), keep squash merging as the only allowed merge method for `main`. The reconciliation and verify assume one squash commit per pull request (the merge commit GitHub reports is the commit that carries the fix); a merge commit or a rebase merge would break both.
 
 ## First dry run
@@ -49,7 +49,7 @@ One failure does not stop the whole intake: `file` runs once `check` succeeded, 
    - The `check` and `verify` jobs run the agent's scripts as `pwuser` (`FACTORY_SCRIPT_USER`), with the project's Python installed under `/opt/uv-python` (`UV_PYTHON_INSTALL_DIR` on `uv sync`), where `pwuser` can run it; `/root` is mode 700. If every script of the dry run reports a reproduction error, read the `check` log: a permission error there means a path the script needs is not readable by `pwuser`. A script that cannot be run as `pwuser` is never run as root instead.
    - Fixer dry run: check whether the action writes its `github_token` into `.git/config` (the fixer keeps `.git` to commit). Add a temporary step right after the agent step that prints only a count, never the value: `grep -ciE 'extraheader|x-access-token' .git/config || true`. A count above 0 means the read-only `GITHUB_TOKEN` sits where the agent's git commands can read it; record it under "Known residual risk".
    - If `prove` reports "uncommitted changes" that are files the action or Claude Code left in the workspace rather than the fixer's work, add their directory to the exclude list in `tools/factory/fix.py` (`prepare`, `_exclude`).
-5. "--json-schema was provided but Claude did not return structured_output" means the agent ended without output that matches `.github/factory/schemas/drafts.json` (for example out of turns); the run's log and `max_turns.qa` in `config.json` are the places to look.
+5. "--json-schema was provided but Claude did not return structured_output" means the agent ended without output that matches `.github/factory/schemas/drafts.json` (for example out of turns), or never started: then the step "Say why the agent did not start" shows the message of Claude Code (a refused token, a usage limit); the run's log and `max_turns.qa` in `config.json` are the places to look.
 
 ## The fixer
 
@@ -235,4 +235,4 @@ Tokens: "read" is the job's own `GITHUB_TOKEN` with read scopes only; "App" is a
 
 ## Known limitation
 
-Sync pull requests are opened with `GITHUB_TOKEN`, so they still need the owner's admin bypass to merge; the factory does not merge them.
+Sync pull requests are opened with `GITHUB_TOKEN`, which starts no Check, so close and reopen one to run it before you merge; the factory does not merge them.

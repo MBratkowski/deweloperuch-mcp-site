@@ -409,6 +409,18 @@ jobs:
             --json-schema '${{ needs.guard.outputs.drafts_schema }}'
             --allowedTools "Read(./**),Glob,Grep,Edit(./factory-out/repros/**),Bash(uv run python -m tools.factory.probe:*),Bash(uv run python -m tools.factory.findings fingerprint:*)"
             --disallowedTools "WebFetch,WebSearch,Read(//proc/**),Read(//sys/**),Read(//etc/**),Read(//root/**),Read(//home/**),Read(//github/**),Read(//tmp/**),Read(~/**),Read(./.git/**),Bash(git:*),Bash(ps:*),Bash(env:*),Bash(printenv:*),Bash(set:*),Bash(declare:*),Bash(export:*),Bash(compgen:*)"
+      # The action hides Claude Code's output, since the log is public. A run that cost nothing never
+      # reached the model, so its result is Claude Code's own message (a refused token, a usage limit).
+      - name: Say why the agent did not start
+        if: failure() && steps.claude.outcome == 'failure'
+        run: |
+          log="$RUNNER_TEMP/claude-execution-output.json"
+          [ -f "$log" ] || exit 0
+          reason=$(jq -r '[.[] | select(.type == "result" and .is_error and .total_cost_usd == 0) | .result // empty] | last // empty | gsub("[^ -~]"; " ") | .[:300]' "$log")
+          [ -n "$reason" ] || exit 0
+          printf '%s' "$reason" > "$RUNNER_TEMP/reason.txt"
+          uv run python -I -S tools/factory/secret_scan.py "$RUNNER_TEMP/reason.txt"
+          echo "::error::Claude Code did not start the agent: $reason"
       - name: Save the drafts
         env:
           DRAFTS: ${{ steps.claude.outputs.structured_output }}
