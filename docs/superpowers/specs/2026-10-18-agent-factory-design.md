@@ -42,7 +42,7 @@ The App has contents, pull requests and issues (read and write), and actions, ch
 
 ### Ruleset on `main`
 
-- A pull request is required, with 1 approval; a new push dismisses earlier approvals.
+- A pull request is required. No approval is (since 2026-12-25; it was 1): the only maintainer cannot approve their own pull requests, and the merger checks the reviewer's approval of the head itself. A new push dismisses earlier approvals.
 - Required status checks: every job of `Validate this commit` (tests, visual, browser smoke, generated, HTML, links, Lighthouse); the branch must be up to date.
 - Repository admins may bypass, so the owner still merges their own work by hand. The App has no bypass and cannot push to `main`.
 
