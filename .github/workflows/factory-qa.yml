@@ -414,9 +414,7 @@ jobs:
       - name: Say why the agent did not start
         if: failure() && steps.claude.outcome == 'failure'
         run: |
-          log="$RUNNER_TEMP/claude-execution-output.json"
-          [ -f "$log" ] || exit 0
-          reason=$(jq -r '[.[] | select(.type == "result" and .is_error and .total_cost_usd == 0) | .result // empty] | last // empty | gsub("[^ -~]"; " ") | .[:300]' "$log")
+          reason=$(uv run python -I -S tools/factory/start_error.py "$RUNNER_TEMP/claude-execution-output.json")
           [ -n "$reason" ] || exit 0
           printf '%s' "$reason" > "$RUNNER_TEMP/reason.txt"
           uv run python -I -S tools/factory/secret_scan.py "$RUNNER_TEMP/reason.txt"
