@@ -112,7 +112,7 @@ GitHub</a>
 
 
 <div class="hero-copy">
-<a href="https://github.com/MBratkowski/deweloperuch-mcp/releases/latest" class="version-pill" data-social-hide="version"><span data-fact="version">v0.2.0</span> · MIT · w oficjalnym MCP Registry</a>
+<a href="https://github.com/MBratkowski/deweloperuch-mcp/releases/latest" class="version-pill" data-social-hide="version"><span data-fact="version">v0.3.0</span> · MIT · w oficjalnym MCP Registry</a>
 <h1 class="hero-title" data-social-content="heading">Każdy ruch rynku mieszkań.<br><span class="text-accent">W rozmowie z AI.</span></h1>
 <p class="hero-lead" data-social-content="description">Serwer MCP, który daje Twojemu asystentowi AI ceny ofertowe deweloperów z historią zmian, ceny transakcyjne z rejestru RCN oraz statystyki GUS i NBP. Za darmo i open source.</p>
 <div class="hero-actions" data-social-hide="actions">
@@ -132,7 +132,7 @@ GitHub</a>
 <span aria-hidden="true" class="window-dot window-dot--minimize"></span>
 <span aria-hidden="true" class="window-dot window-dot--maximize"></span>
 <span class="window-title">Asystent AI · Mieszkania we Wrocławiu</span>
-<span class="window-badge"><span aria-hidden="true" class="status-dot"></span>deweloperuch · <span data-fact="tool-count">13</span> narzędzi</span>
+<span class="window-badge"><span aria-hidden="true" class="status-dot"></span>deweloperuch · <span data-fact="tool-count">14</span> narzędzi</span>
 </div>
 <div class="window-body">
 <aside aria-label="Prompty i narzędzia" class="demo-sidebar">
@@ -148,6 +148,7 @@ GitHub</a>
 <p class="sidebar-group theme-offers"><span aria-hidden="true" class="theme-dot"></span><span class="sidebar-group-name">Ceny ofertowe</span><span class="sidebar-group-count" data-fact="group-count" data-group="offers">5</span></p>
 <p class="sidebar-group theme-rcn"><span aria-hidden="true" class="theme-dot"></span><span class="sidebar-group-name">Transakcje RCN</span><span class="sidebar-group-count" data-fact="group-count" data-group="rcn">4</span></p>
 <p class="sidebar-group theme-official"><span aria-hidden="true" class="theme-dot"></span><span class="sidebar-group-name">GUS i NBP</span><span class="sidebar-group-count" data-fact="group-count" data-group="official">1</span></p>
+<p class="sidebar-group theme-rentals"><span aria-hidden="true" class="theme-dot"></span><span class="sidebar-group-name">Najem</span><span class="sidebar-group-count" data-fact="group-count" data-group="rentals">1</span></p>
 <p class="sidebar-group theme-helpers"><span aria-hidden="true" class="theme-dot"></span><span class="sidebar-group-name">Pomocnicze</span><span class="sidebar-group-count" data-fact="group-count" data-group="helpers">3</span></p>
 
 </aside>
@@ -250,7 +251,7 @@ search_offers · <span data-demo-role="chip-state" class="chip-state">gotowe</sp
 </dl>
 </div>
 
-<div class="data-family data-family--last theme-official">
+<div class="data-family theme-official">
 <div class="data-intro">
 <p class="data-label-row"><span class="data-number">03</span><span class="data-label">Oficjalne</span></p>
 <h3 class="data-title">GUS i NBP.</h3>
@@ -260,6 +261,19 @@ search_offers · <span data-demo-role="chip-state" class="chip-state">gotowe</sp
 
 <div class="theme-official"><dt class="tool-name">get_government_statistics</dt><dd>Oficjalne szeregi czasowe dla Polski, grup największych miast albo miasta na prawach powiatu: ceny mieszkań, mieszkania oddane, wynagrodzenia i bezrobocie.</dd></div>
 <div class="theme-helpers"><dt class="tool-name">search_locations · search_developers · get_developer</dt><dd>Narzędzia pomocnicze: zamieniają nazwę miasta albo dewelopera na identyfikator i dają profil dewelopera.</dd></div>
+
+</dl>
+</div>
+
+<div class="data-family data-family--last theme-rentals">
+<div class="data-intro">
+<p class="data-label-row"><span class="data-number">04</span><span class="data-label">Poza cenami</span></p>
+<h3 class="data-title">Najem krótkoterminowy.</h3>
+<p class="body-copy">Ile jest obiektów na wynajem na doby i gdzie jest ich najwięcej.</p>
+</div>
+<dl class="tool-list">
+
+<div class="theme-rentals"><dt class="tool-name">get_short_term_rentals</dt><dd>Liczba obiektów w Polsce, powiecie, mieście albo dzielnicy, jej zmiana w czasie i ranking miejsc. Bez cen za noc, obłożenia i przychodów.</dd></div>
 
 </dl>
 </div>
@@ -313,7 +327,7 @@ search_offers · <span data-demo-role="chip-state" class="chip-state">gotowe</sp
 <ul class="install-features">
 <li>Pobierz plik .mcpb z najnowszego wydania.</li>
 <li>Kliknij go dwa razy albo przeciągnij do Ustawień, w zakładkę Rozszerzenia.</li>
-<li>Dostajesz 13 narzędzi i 4 gotowe prompty.</li>
+<li>Dostajesz 14 narzędzi i 4 gotowe prompty.</li>
 </ul>
 <a data-umami-event="card-guide" href="docs/#krok-po-kroku" class="btn-link install-link">Instrukcja krok po kroku, z obrazkami →</a>
 </div>
@@ -456,7 +470,7 @@ search_offers · <span data-demo-role="chip-state" class="chip-state">gotowe</sp
 </div>
 <p class="plan-price"><span class="plan-amount">0 zł</span><span class="plan-period">na zawsze</span></p>
 <ul class="plan-features">
-<li class="command-row"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg><span><span data-fact="tool-count">13</span> narzędzi i <span data-fact="prompt-count">4</span> gotowe prompty</span></li>
+<li class="command-row"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg><span><span data-fact="tool-count">14</span> narzędzi i <span data-fact="prompt-count">4</span> gotowe prompty</span></li>
 <li class="command-row"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg>Bez konta i bez klucza API</li>
 <li class="command-row"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg>Działa lokalnie, na Twoim komputerze</li>
 <li class="command-row"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg>Otwarty kod na GitHubie</li>

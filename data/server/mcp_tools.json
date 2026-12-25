@@ -1,6 +1,6 @@
 {
   "server": {
-    "instructions": "Dane z deweloperuch.pl o mieszkaniach w Polsce. Typowy plan: search_locations (nazwa miejsca -> city_slug), search_offers (oferty w mieście albo dzielnicy, z filtrami), potem get_offer (oferta z historią ceny) albo get_investment (oferty jednej inwestycji). Projekty w mieście i slug inwestycji po nazwie daje search_investments, slug dewelopera po nazwie search_developers (dalej get_developer). Ocena ceny oferty: get_offer (price_flags), potem porównaj z get_market_statistics albo estimate_property_value.\n\nTrzy rodzaje cen, nie mieszaj ich: ofertowe deweloperów (search_offers, get_offer, search_investments, get_investment, get_developer, get_market_statistics); transakcyjne z rejestru RCN (get_transaction_statistics, rank_locations bez indicator, get_building, estimate_property_value; najnowsze okresy są niepełne, get_transaction_statistics oznacza je incomplete, a jego miesiące to tylko rynek wtórny); oficjalne NBP, GUS i Eurostatu, obok cen także mieszkania oddane, bezrobocie i wynagrodzenia (get_government_statistics; porównanie wielu miast w jednym okresie: rank_locations z indicator). location w get_government_statistics: polska, agregat (np. 7-miast) albo slug miasta (małe litery, bez polskich znaków, myślniki); search_locations tylko pomocniczo.\n\nSerwis jest projektem społecznym: pytaj oszczędnie i zawężaj filtry zamiast przeglądać kolejne strony. Gdy błąd narzędzia zawiera STOP, przestań używać tych narzędzi, niczego nie ponawiaj, nie szukaj obejścia i powiedz o tym użytkownikowi, podając powód z komunikatu. Dalsze kroki należą do użytkownika; sam niczego nie odblokowuj ani nie uruchamiaj ponownie. Gdy narzędzie odrzuci argumenty, popraw wskazane pola zgodnie z komunikatem i ponów. Gdy błąd mówi, że serwis mógł się zmienić, nie ponawiaj tego wywołania i powiedz o tym użytkownikowi; inne narzędzia mogą nadal działać. Gdy błąd mówi, że miejscowość istnieje, ale serwis nie ma dla niej danych, nie zgaduj innych slugów: powiedz to użytkownikowi. Pola kończące się na _url to linki do stron deweloperuch.pl: podawaj je użytkownikowi, np. w tabeli ofert.",
+    "instructions": "Dane z deweloperuch.pl o mieszkaniach w Polsce. Typowy plan: search_locations (nazwa miejsca -> city_slug), search_offers (oferty w mieście albo dzielnicy, z filtrami), potem get_offer (oferta z historią ceny) albo get_investment (oferty jednej inwestycji). Projekty w mieście i slug inwestycji po nazwie daje search_investments, slug dewelopera po nazwie search_developers (dalej get_developer). Ocena ceny oferty: get_offer (price_flags), potem porównaj z get_market_statistics albo estimate_property_value.\n\nTrzy rodzaje cen, nie mieszaj ich: ofertowe deweloperów (search_offers, get_offer, search_investments, get_investment, get_developer, get_market_statistics); transakcyjne z rejestru RCN (get_transaction_statistics, rank_locations bez indicator, get_building, estimate_property_value; najnowsze okresy są niepełne, get_transaction_statistics oznacza je incomplete, a jego miesiące to tylko rynek wtórny); oficjalne NBP, GUS i Eurostatu, obok cen także mieszkania oddane, bezrobocie i wynagrodzenia (get_government_statistics; porównanie wielu miast w jednym okresie: rank_locations z indicator). location w get_government_statistics: polska, agregat (np. 7-miast) albo slug miasta (małe litery, bez polskich znaków, myślniki); search_locations tylko pomocniczo.\n\nNajem krótkoterminowy (ile jest obiektów, gdzie i jak się to zmienia) daje get_short_term_rentals; cen za noc, obłożenia ani przychodów z najmu serwis nie ma: powiedz to, zamiast je szacować.\n\nSerwis jest projektem społecznym: pytaj oszczędnie i zawężaj filtry zamiast przeglądać kolejne strony. Gdy błąd narzędzia zawiera STOP, przestań używać tych narzędzi, niczego nie ponawiaj, nie szukaj obejścia i powiedz o tym użytkownikowi, podając powód z komunikatu. Dalsze kroki należą do użytkownika; sam niczego nie odblokowuj ani nie uruchamiaj ponownie. Gdy narzędzie odrzuci argumenty, popraw wskazane pola zgodnie z komunikatem i ponów. Gdy błąd mówi, że serwis mógł się zmienić, nie ponawiaj tego wywołania i powiedz o tym użytkownikowi; inne narzędzia mogą nadal działać. Gdy błąd mówi, że miejscowość istnieje, ale serwis nie ma dla niej danych, nie zgaduj innych slugów: powiedz to użytkownikowi. Pola kończące się na _url to linki do stron deweloperuch.pl: podawaj je użytkownikowi, np. w tabeli ofert.",
     "name": "deweloperuch"
   },
   "tools": [
@@ -22,7 +22,6 @@
         "required": [
           "query"
         ],
-        "title": "search_locationsArguments",
         "type": "object"
       },
       "name": "search_locations",
@@ -32,19 +31,15 @@
             "properties": {
               "kind": {
                 "description": "city, district albo street.",
-                "title": "Kind",
                 "type": "string"
               },
               "name": {
-                "title": "Name",
                 "type": "string"
               },
               "city": {
-                "title": "City",
                 "type": "string"
               },
               "city_slug": {
-                "title": "City Slug",
                 "type": "string"
               },
               "district": {
@@ -56,8 +51,7 @@
                     "type": "null"
                   }
                 ],
-                "default": null,
-                "title": "District"
+                "default": null
               },
               "street": {
                 "anyOf": [
@@ -68,8 +62,7 @@
                     "type": "null"
                   }
                 ],
-                "default": null,
-                "title": "Street"
+                "default": null
               },
               "lat": {
                 "anyOf": [
@@ -80,8 +73,7 @@
                     "type": "null"
                   }
                 ],
-                "default": null,
-                "title": "Lat"
+                "default": null
               },
               "lng": {
                 "anyOf": [
@@ -92,8 +84,7 @@
                     "type": "null"
                   }
                 ],
-                "default": null,
-                "title": "Lng"
+                "default": null
               },
               "offer_count": {
                 "anyOf": [
@@ -105,8 +96,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Liczba ofert wg serwisu (dla dzielnic i ulic przybliżona; 0 = brak ofert).",
-                "title": "Offer Count"
+                "description": "Liczba ofert wg serwisu (dla dzielnic i ulic przybliżona; 0 = brak ofert)."
               }
             },
             "required": [
@@ -129,15 +119,12 @@
                 "type": "null"
               }
             ],
-            "description": "Wszystkie pasujące; null, gdy wyników jest więcej niż pokazano.",
-            "title": "Total"
+            "description": "Wszystkie pasujące; null, gdy wyników jest więcej niż pokazano."
           },
           "returned": {
-            "title": "Returned",
             "type": "integer"
           },
           "truncated": {
-            "title": "Truncated",
             "type": "boolean"
           },
           "hint": {
@@ -149,14 +136,12 @@
                 "type": "null"
               }
             ],
-            "default": null,
-            "title": "Hint"
+            "default": null
           },
           "items": {
             "items": {
               "$ref": "#/$defs/LocationItem"
             },
-            "title": "Items",
             "type": "array"
           }
         },
@@ -356,7 +341,6 @@
         "required": [
           "city"
         ],
-        "title": "search_offersArguments",
         "type": "object"
       },
       "name": "search_offers",
@@ -365,16 +349,13 @@
           "OfferItem": {
             "properties": {
               "offer_id": {
-                "title": "Offer Id",
                 "type": "integer"
               },
               "investment_slug": {
-                "title": "Investment Slug",
                 "type": "string"
               },
               "name": {
                 "description": "Oznaczenie mieszkania u dewelopera (np. A2, D1.1.1.4); nazwa inwestycji jest w investment_name.",
-                "title": "Name",
                 "type": "string"
               },
               "price": {
@@ -387,8 +368,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Cena ofertowa w PLN (nie transakcyjna).",
-                "title": "Price"
+                "description": "Cena ofertowa w PLN (nie transakcyjna)."
               },
               "area_m2": {
                 "anyOf": [
@@ -400,8 +380,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Metraż w m².",
-                "title": "Area M2"
+                "description": "Metraż w m²."
               },
               "price_per_m2": {
                 "anyOf": [
@@ -413,16 +392,13 @@
                   }
                 ],
                 "default": null,
-                "description": "Cena za m² w PLN (price / area_m2).",
-                "title": "Price Per M2"
+                "description": "Cena za m² w PLN (price / area_m2)."
               },
               "status": {
                 "description": "active (aktualna) albo archived (wycofana).",
-                "title": "Status",
                 "type": "string"
               },
               "investment_name": {
-                "title": "Investment Name",
                 "type": "string"
               },
               "district": {
@@ -435,8 +411,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Dzielnica inwestycji, nazwa jak w search_locations (kind=district): można ją podać w district. Brak, gdy serwis jej nie podaje (np. Sopot).",
-                "title": "District"
+                "description": "Dzielnica inwestycji, nazwa jak w search_locations (kind=district): można ją podać w district. Brak, gdy serwis jej nie podaje (np. Sopot)."
               },
               "investment_url": {
                 "anyOf": [
@@ -448,16 +423,13 @@
                   }
                 ],
                 "default": null,
-                "description": "Strona inwestycji na deweloperuch.pl: podaj ją użytkownikowi jako link.",
-                "title": "Investment Url"
+                "description": "Strona inwestycji na deweloperuch.pl: podaj ją użytkownikowi jako link."
               },
               "developer_name": {
-                "title": "Developer Name",
                 "type": "string"
               },
               "developer_slug": {
                 "description": "Slug dewelopera dla get_developer.",
-                "title": "Developer Slug",
                 "type": "string"
               },
               "last_price_change_kind": {
@@ -470,8 +442,7 @@
                   }
                 ],
                 "default": null,
-                "description": "increase, decrease, no_change albo new_offer (oferta bez zmiany ceny od dodania).",
-                "title": "Last Price Change Kind"
+                "description": "increase, decrease, no_change albo new_offer (oferta bez zmiany ceny od dodania)."
               },
               "last_price_change_pct": {
                 "anyOf": [
@@ -483,8 +454,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Ostatnia zmiana ceny w procentach.",
-                "title": "Last Price Change Pct"
+                "description": "Ostatnia zmiana ceny w procentach."
               },
               "price_change_since_start_pct": {
                 "anyOf": [
@@ -496,8 +466,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Zmiana ceny od pierwszej zaobserwowanej, w procentach (ujemna = tańsza).",
-                "title": "Price Change Since Start Pct"
+                "description": "Zmiana ceny od pierwszej zaobserwowanej, w procentach (ujemna = tańsza)."
               }
             },
             "required": [
@@ -515,28 +484,22 @@
         },
         "properties": {
           "total": {
-            "title": "Total",
             "type": "integer"
           },
           "returned": {
-            "title": "Returned",
             "type": "integer"
           },
           "truncated": {
             "description": "true: pasujących ofert jest więcej, niż można przejrzeć (najwyżej 20 stron); zawęź filtry.",
-            "title": "Truncated",
             "type": "boolean"
           },
           "page": {
-            "title": "Page",
             "type": "integer"
           },
           "per_page": {
-            "title": "Per Page",
             "type": "integer"
           },
           "pages_available": {
-            "title": "Pages Available",
             "type": "integer"
           },
           "hint": {
@@ -548,8 +511,7 @@
                 "type": "null"
               }
             ],
-            "default": null,
-            "title": "Hint"
+            "default": null
           },
           "list_url": {
             "anyOf": [
@@ -561,14 +523,12 @@
               }
             ],
             "default": null,
-            "description": "Ta lista ofert na deweloperuch.pl (te same filtry, sortowanie i strona): podaj ją użytkownikowi jako link.",
-            "title": "List Url"
+            "description": "Ta lista ofert na deweloperuch.pl (te same filtry, sortowanie i strona): podaj ją użytkownikowi jako link."
           },
           "items": {
             "items": {
               "$ref": "#/$defs/OfferItem"
             },
-            "title": "Items",
             "type": "array"
           }
         },
@@ -591,7 +551,7 @@
         "openWorldHint": true,
         "readOnlyHint": true
       },
-      "description": "Zwraca jedną ofertę z pełną historią ceny, inwestycją i deweloperem. Użyj, gdy chcesz zobaczyć, jak zmieniała się cena mieszkania. Wymaga offer_id i investment_slug (oba podaje search_offers albo get_investment): samo offer_id nie wystarcza.\n\nZwraca cenę, metraż, cenę za m², status (active albo archived), zmianę od pierwszej ceny, daty, price_history (date, kind: offer, archived albo restored, price) i price_flags. investment_url i developer_url to strony inwestycji i dewelopera na deweloperuch.pl: podawaj je użytkownikowi jako linki. Do listy ofert jednej inwestycji użyj get_investment.\n\nprice_flags (na dziś; ceny z offer i restored, wycofanie przerywa cenę; oferta archiwalna do dnia wycofania): lowest_price_30d i lowest_price_90d to najniższa cena obowiązująca w ostatnich 30 i 90 dniach, także ta sprzed okna; price_changes to liczba zmian ceny; largest_drop_pct i largest_rise_pct to największa pojedyncza obniżka i podwyżka w % poprzedniej ceny; suspicious_reduction=true, gdy ostatnia obniżka przyszła do 30 dni po podwyżce, a nowa cena nie jest niższa od najniższej z 30 dni przed nią („promocja” po podwyżce).",
+      "description": "Zwraca jedną ofertę z pełną historią ceny, inwestycją i deweloperem. Użyj, gdy chcesz zobaczyć, jak zmieniała się cena mieszkania. Wymaga offer_id i investment_slug (oba podaje search_offers albo get_investment): samo offer_id nie wystarcza.\n\nZwraca cenę, metraż, cenę za m², status (active albo archived), zmianę od pierwszej ceny, daty, price_history (date, kind: offer, archived, restored, area_change, sold albo reserved, price) i price_flags. investment_url i developer_url to strony inwestycji i dewelopera na deweloperuch.pl: podawaj je użytkownikowi jako linki. Do listy ofert jednej inwestycji użyj get_investment.\n\nprice_flags (na dziś; ceny z offer i restored, wycofanie przerywa cenę; oferta archiwalna do dnia wycofania): lowest_price_30d i lowest_price_90d to najniższa cena obowiązująca w ostatnich 30 i 90 dniach, także ta sprzed okna; price_changes to liczba zmian ceny; largest_drop_pct i largest_rise_pct to największa pojedyncza obniżka i podwyżka w % poprzedniej ceny; suspicious_reduction=true, gdy ostatnia obniżka przyszła do 30 dni po podwyżce, a nowa cena nie jest niższa od najniższej z 30 dni przed nią („promocja” po podwyżce).",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -611,7 +571,6 @@
           "offer_id",
           "investment_slug"
         ],
-        "title": "get_offerArguments",
         "type": "object"
       },
       "name": "get_offer",
@@ -620,11 +579,9 @@
           "Developer": {
             "properties": {
               "developer_slug": {
-                "title": "Developer Slug",
                 "type": "string"
               },
               "name": {
-                "title": "Name",
                 "type": "string"
               },
               "website": {
@@ -636,8 +593,7 @@
                     "type": "null"
                   }
                 ],
-                "default": null,
-                "title": "Website"
+                "default": null
               },
               "description": {
                 "anyOf": [
@@ -648,8 +604,7 @@
                     "type": "null"
                   }
                 ],
-                "default": null,
-                "title": "Description"
+                "default": null
               }
             },
             "required": [
@@ -671,12 +626,10 @@
                     "type": "null"
                   }
                 ],
-                "default": null,
-                "title": "Date"
+                "default": null
               },
               "kind": {
-                "description": "offer (cena w ofercie), archived (wycofanie), restored (powrót).",
-                "title": "Kind",
+                "description": "offer (cena w ofercie), archived (wycofanie), restored (powrót), area_change (zmiana metrażu, nie ceny), sold (sprzedaż), reserved (rezerwacja).",
                 "type": "string"
               },
               "price": {
@@ -689,8 +642,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Cena ofertowa w PLN (nie transakcyjna).",
-                "title": "Price"
+                "description": "Cena ofertowa w PLN (nie transakcyjna)."
               }
             },
             "required": [
@@ -711,8 +663,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Najniższa cena obowiązująca w ostatnich 30 dniach, także ta sprzed okna, o ile oferty wtedy nie wycofano (dla oferty archiwalnej: 30 dni przed wycofaniem).",
-                "title": "Lowest Price 30D"
+                "description": "Najniższa cena obowiązująca w ostatnich 30 dniach, także ta sprzed okna, o ile oferty wtedy nie wycofano (dla oferty archiwalnej: 30 dni przed wycofaniem)."
               },
               "lowest_price_90d": {
                 "anyOf": [
@@ -724,12 +675,10 @@
                   }
                 ],
                 "default": null,
-                "description": "To samo dla 90 dni.",
-                "title": "Lowest Price 90D"
+                "description": "To samo dla 90 dni."
               },
               "price_changes": {
                 "description": "Ile razy cena zmieniła się względem poprzedniej.",
-                "title": "Price Changes",
                 "type": "integer"
               },
               "largest_drop_pct": {
@@ -742,8 +691,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Największa pojedyncza obniżka w % poprzedniej ceny (dodatnia).",
-                "title": "Largest Drop Pct"
+                "description": "Największa pojedyncza obniżka w % poprzedniej ceny (dodatnia)."
               },
               "largest_rise_pct": {
                 "anyOf": [
@@ -755,12 +703,10 @@
                   }
                 ],
                 "default": null,
-                "description": "Największa pojedyncza podwyżka w % poprzedniej ceny.",
-                "title": "Largest Rise Pct"
+                "description": "Największa pojedyncza podwyżka w % poprzedniej ceny."
               },
               "suspicious_reduction": {
                 "description": "true: ostatnia obniżka nastąpiła do 30 dni po podwyżce, a nowa cena nie jest niższa od najniższej z 30 dni przed obniżką.",
-                "title": "Suspicious Reduction",
                 "type": "boolean"
               }
             },
@@ -774,16 +720,13 @@
         },
         "properties": {
           "offer_id": {
-            "title": "Offer Id",
             "type": "integer"
           },
           "name": {
-            "title": "Name",
             "type": "string"
           },
           "status": {
             "description": "active (aktualna) albo archived (wycofana).",
-            "title": "Status",
             "type": "string"
           },
           "price": {
@@ -796,8 +739,7 @@
               }
             ],
             "default": null,
-            "description": "Cena ofertowa w PLN (nie transakcyjna).",
-            "title": "Price"
+            "description": "Cena ofertowa w PLN (nie transakcyjna)."
           },
           "currency": {
             "anyOf": [
@@ -808,8 +750,7 @@
                 "type": "null"
               }
             ],
-            "default": null,
-            "title": "Currency"
+            "default": null
           },
           "area_m2": {
             "anyOf": [
@@ -821,8 +762,7 @@
               }
             ],
             "default": null,
-            "description": "Metraż w m².",
-            "title": "Area M2"
+            "description": "Metraż w m²."
           },
           "price_per_m2": {
             "anyOf": [
@@ -834,8 +774,7 @@
               }
             ],
             "default": null,
-            "description": "Cena za m² w PLN (price / area_m2).",
-            "title": "Price Per M2"
+            "description": "Cena za m² w PLN (price / area_m2)."
           },
           "price_change_since_start": {
             "anyOf": [
@@ -847,8 +786,7 @@
               }
             ],
             "default": null,
-            "description": "Zmiana ceny od pierwszej zaobserwowanej, w PLN (ujemna = tańsza).",
-            "title": "Price Change Since Start"
+            "description": "Zmiana ceny od pierwszej zaobserwowanej, w PLN (ujemna = tańsza)."
           },
           "price_change_since_start_pct": {
             "anyOf": [
@@ -860,8 +798,7 @@
               }
             ],
             "default": null,
-            "description": "Zmiana ceny od pierwszej zaobserwowanej, w procentach (ujemna = tańsza).",
-            "title": "Price Change Since Start Pct"
+            "description": "Zmiana ceny od pierwszej zaobserwowanej, w procentach (ujemna = tańsza)."
           },
           "creation_date": {
             "anyOf": [
@@ -873,8 +810,7 @@
                 "type": "null"
               }
             ],
-            "default": null,
-            "title": "Creation Date"
+            "default": null
           },
           "last_event_date": {
             "anyOf": [
@@ -886,8 +822,7 @@
                 "type": "null"
               }
             ],
-            "default": null,
-            "title": "Last Event Date"
+            "default": null
           },
           "last_change_date": {
             "anyOf": [
@@ -899,15 +834,12 @@
                 "type": "null"
               }
             ],
-            "default": null,
-            "title": "Last Change Date"
+            "default": null
           },
           "investment_slug": {
-            "title": "Investment Slug",
             "type": "string"
           },
           "investment_name": {
-            "title": "Investment Name",
             "type": "string"
           },
           "investment_url": {
@@ -920,15 +852,12 @@
               }
             ],
             "default": null,
-            "description": "Strona inwestycji na deweloperuch.pl: podaj ją użytkownikowi jako link.",
-            "title": "Investment Url"
+            "description": "Strona inwestycji na deweloperuch.pl: podaj ją użytkownikowi jako link."
           },
           "city": {
-            "title": "City",
             "type": "string"
           },
           "city_slug": {
-            "title": "City Slug",
             "type": "string"
           },
           "developer": {
@@ -944,14 +873,12 @@
               }
             ],
             "default": null,
-            "description": "Profil dewelopera na deweloperuch.pl: podaj go użytkownikowi jako link.",
-            "title": "Developer Url"
+            "description": "Profil dewelopera na deweloperuch.pl: podaj go użytkownikowi jako link."
           },
           "price_history": {
             "items": {
               "$ref": "#/$defs/PriceEventItem"
             },
-            "title": "Price History",
             "type": "array"
           },
           "price_flags": {
@@ -1061,7 +988,6 @@
             "type": "integer"
           }
         },
-        "title": "search_investmentsArguments",
         "type": "object"
       },
       "name": "search_investments",
@@ -1070,11 +996,9 @@
           "InvestmentSearchItem": {
             "properties": {
               "investment_slug": {
-                "title": "Investment Slug",
                 "type": "string"
               },
               "name": {
-                "title": "Name",
                 "type": "string"
               },
               "city_slug": {
@@ -1086,8 +1010,7 @@
                     "type": "null"
                   }
                 ],
-                "default": null,
-                "title": "City Slug"
+                "default": null
               },
               "district": {
                 "anyOf": [
@@ -1098,8 +1021,7 @@
                     "type": "null"
                   }
                 ],
-                "default": null,
-                "title": "District"
+                "default": null
               },
               "street": {
                 "anyOf": [
@@ -1110,8 +1032,7 @@
                     "type": "null"
                   }
                 ],
-                "default": null,
-                "title": "Street"
+                "default": null
               },
               "status": {
                 "anyOf": [
@@ -1123,8 +1044,7 @@
                   }
                 ],
                 "default": null,
-                "description": "active (aktualna) albo archived (wycofana).",
-                "title": "Status"
+                "description": "active (aktualna) albo archived (wycofana)."
               },
               "offers_active": {
                 "anyOf": [
@@ -1136,8 +1056,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Aktywne oferty wg serwisu.",
-                "title": "Offers Active"
+                "description": "Aktywne oferty wg serwisu."
               },
               "offers_total": {
                 "anyOf": [
@@ -1149,8 +1068,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Wszystkie oferty wg serwisu, także archiwalne.",
-                "title": "Offers Total"
+                "description": "Wszystkie oferty wg serwisu, także archiwalne."
               },
               "avg_price": {
                 "anyOf": [
@@ -1162,8 +1080,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Średnia cena aktywnych ofert w PLN.",
-                "title": "Avg Price"
+                "description": "Średnia cena aktywnych ofert w PLN."
               },
               "avg_area_m2": {
                 "anyOf": [
@@ -1175,8 +1092,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Średni metraż aktywnych ofert w m².",
-                "title": "Avg Area M2"
+                "description": "Średni metraż aktywnych ofert w m²."
               },
               "avg_price_per_m2": {
                 "anyOf": [
@@ -1188,8 +1104,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Średnia cena za m² aktywnych ofert w PLN.",
-                "title": "Avg Price Per M2"
+                "description": "Średnia cena za m² aktywnych ofert w PLN."
               },
               "developer_slug": {
                 "anyOf": [
@@ -1200,8 +1115,7 @@
                     "type": "null"
                   }
                 ],
-                "default": null,
-                "title": "Developer Slug"
+                "default": null
               },
               "developer_name": {
                 "anyOf": [
@@ -1212,8 +1126,7 @@
                     "type": "null"
                   }
                 ],
-                "default": null,
-                "title": "Developer Name"
+                "default": null
               },
               "investment_url": {
                 "anyOf": [
@@ -1225,8 +1138,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Strona inwestycji na deweloperuch.pl: podaj ją użytkownikowi jako link.",
-                "title": "Investment Url"
+                "description": "Strona inwestycji na deweloperuch.pl: podaj ją użytkownikowi jako link."
               },
               "developer_url": {
                 "anyOf": [
@@ -1238,8 +1150,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Profil dewelopera na deweloperuch.pl: podaj go użytkownikowi jako link.",
-                "title": "Developer Url"
+                "description": "Profil dewelopera na deweloperuch.pl: podaj go użytkownikowi jako link."
               }
             },
             "required": [
@@ -1260,16 +1171,13 @@
                 "type": "null"
               }
             ],
-            "description": "Wszystkie pasujące; null, gdy serwis nie podaje (szukanie po nazwie).",
-            "title": "Total"
+            "description": "Wszystkie pasujące; null, gdy serwis nie podaje (szukanie po nazwie)."
           },
           "returned": {
-            "title": "Returned",
             "type": "integer"
           },
           "truncated": {
             "description": "true: pasujących jest więcej, niż pokazano; co zawęzić, mówi hint.",
-            "title": "Truncated",
             "type": "boolean"
           },
           "hint": {
@@ -1281,14 +1189,12 @@
                 "type": "null"
               }
             ],
-            "default": null,
-            "title": "Hint"
+            "default": null
           },
           "items": {
             "items": {
               "$ref": "#/$defs/InvestmentSearchItem"
             },
-            "title": "Items",
             "type": "array"
           }
         },
@@ -1335,7 +1241,6 @@
         "required": [
           "investment_slug"
         ],
-        "title": "get_investmentArguments",
         "type": "object"
       },
       "name": "get_investment",
@@ -1344,11 +1249,9 @@
           "Developer": {
             "properties": {
               "developer_slug": {
-                "title": "Developer Slug",
                 "type": "string"
               },
               "name": {
-                "title": "Name",
                 "type": "string"
               },
               "website": {
@@ -1360,8 +1263,7 @@
                     "type": "null"
                   }
                 ],
-                "default": null,
-                "title": "Website"
+                "default": null
               },
               "description": {
                 "anyOf": [
@@ -1372,8 +1274,7 @@
                     "type": "null"
                   }
                 ],
-                "default": null,
-                "title": "Description"
+                "default": null
               }
             },
             "required": [
@@ -1386,16 +1287,13 @@
           "InvestmentOfferItem": {
             "properties": {
               "offer_id": {
-                "title": "Offer Id",
                 "type": "integer"
               },
               "name": {
-                "title": "Name",
                 "type": "string"
               },
               "status": {
                 "description": "active (aktualna) albo archived (wycofana).",
-                "title": "Status",
                 "type": "string"
               },
               "price": {
@@ -1408,8 +1306,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Cena ofertowa w PLN (nie transakcyjna).",
-                "title": "Price"
+                "description": "Cena ofertowa w PLN (nie transakcyjna)."
               },
               "currency": {
                 "anyOf": [
@@ -1420,8 +1317,7 @@
                     "type": "null"
                   }
                 ],
-                "default": null,
-                "title": "Currency"
+                "default": null
               },
               "area_m2": {
                 "anyOf": [
@@ -1433,8 +1329,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Metraż w m².",
-                "title": "Area M2"
+                "description": "Metraż w m²."
               },
               "price_per_m2": {
                 "anyOf": [
@@ -1446,8 +1341,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Cena za m² w PLN (price / area_m2).",
-                "title": "Price Per M2"
+                "description": "Cena za m² w PLN (price / area_m2)."
               },
               "price_change_since_start": {
                 "anyOf": [
@@ -1459,8 +1353,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Zmiana ceny od pierwszej zaobserwowanej, w PLN (ujemna = tańsza).",
-                "title": "Price Change Since Start"
+                "description": "Zmiana ceny od pierwszej zaobserwowanej, w PLN (ujemna = tańsza)."
               },
               "price_change_since_start_pct": {
                 "anyOf": [
@@ -1472,8 +1365,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Zmiana ceny od pierwszej zaobserwowanej, w procentach (ujemna = tańsza).",
-                "title": "Price Change Since Start Pct"
+                "description": "Zmiana ceny od pierwszej zaobserwowanej, w procentach (ujemna = tańsza)."
               },
               "creation_date": {
                 "anyOf": [
@@ -1485,8 +1377,7 @@
                     "type": "null"
                   }
                 ],
-                "default": null,
-                "title": "Creation Date"
+                "default": null
               },
               "last_event_date": {
                 "anyOf": [
@@ -1498,8 +1389,7 @@
                     "type": "null"
                   }
                 ],
-                "default": null,
-                "title": "Last Event Date"
+                "default": null
               },
               "last_change_date": {
                 "anyOf": [
@@ -1511,8 +1401,7 @@
                     "type": "null"
                   }
                 ],
-                "default": null,
-                "title": "Last Change Date"
+                "default": null
               },
               "price_history": {
                 "anyOf": [
@@ -1527,8 +1416,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Zdarzenia ceny oferty od najstarszego; tylko z include_history=true.",
-                "title": "Price History"
+                "description": "Zdarzenia ceny oferty od najstarszego; tylko z include_history=true."
               }
             },
             "required": [
@@ -1551,12 +1439,10 @@
                     "type": "null"
                   }
                 ],
-                "default": null,
-                "title": "Date"
+                "default": null
               },
               "kind": {
-                "description": "offer (cena w ofercie), archived (wycofanie), restored (powrót).",
-                "title": "Kind",
+                "description": "offer (cena w ofercie), archived (wycofanie), restored (powrót), area_change (zmiana metrażu, nie ceny), sold (sprzedaż), reserved (rezerwacja).",
                 "type": "string"
               },
               "price": {
@@ -1569,8 +1455,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Cena ofertowa w PLN (nie transakcyjna).",
-                "title": "Price"
+                "description": "Cena ofertowa w PLN (nie transakcyjna)."
               }
             },
             "required": [
@@ -1582,16 +1467,13 @@
         },
         "properties": {
           "investment_slug": {
-            "title": "Investment Slug",
             "type": "string"
           },
           "name": {
-            "title": "Name",
             "type": "string"
           },
           "status": {
             "description": "active (aktualna) albo archived (wycofana).",
-            "title": "Status",
             "type": "string"
           },
           "investment_url": {
@@ -1604,15 +1486,12 @@
               }
             ],
             "default": null,
-            "description": "Strona inwestycji na deweloperuch.pl: podaj ją użytkownikowi jako link.",
-            "title": "Investment Url"
+            "description": "Strona inwestycji na deweloperuch.pl: podaj ją użytkownikowi jako link."
           },
           "city": {
-            "title": "City",
             "type": "string"
           },
           "city_slug": {
-            "title": "City Slug",
             "type": "string"
           },
           "street": {
@@ -1624,8 +1503,7 @@
                 "type": "null"
               }
             ],
-            "default": null,
-            "title": "Street"
+            "default": null
           },
           "lat": {
             "anyOf": [
@@ -1636,8 +1514,7 @@
                 "type": "null"
               }
             ],
-            "default": null,
-            "title": "Lat"
+            "default": null
           },
           "lng": {
             "anyOf": [
@@ -1648,8 +1525,7 @@
                 "type": "null"
               }
             ],
-            "default": null,
-            "title": "Lng"
+            "default": null
           },
           "currency": {
             "anyOf": [
@@ -1660,8 +1536,7 @@
                 "type": "null"
               }
             ],
-            "default": null,
-            "title": "Currency"
+            "default": null
           },
           "developer": {
             "$ref": "#/$defs/Developer"
@@ -1676,8 +1551,7 @@
               }
             ],
             "default": null,
-            "description": "Profil dewelopera na deweloperuch.pl: podaj go użytkownikowi jako link.",
-            "title": "Developer Url"
+            "description": "Profil dewelopera na deweloperuch.pl: podaj go użytkownikowi jako link."
           },
           "avg_price": {
             "anyOf": [
@@ -1689,8 +1563,7 @@
               }
             ],
             "default": null,
-            "description": "Średnia cena aktywnych ofert w PLN.",
-            "title": "Avg Price"
+            "description": "Średnia cena aktywnych ofert w PLN."
           },
           "avg_area_m2": {
             "anyOf": [
@@ -1701,8 +1574,7 @@
                 "type": "null"
               }
             ],
-            "default": null,
-            "title": "Avg Area M2"
+            "default": null
           },
           "avg_price_per_m2": {
             "anyOf": [
@@ -1713,8 +1585,7 @@
                 "type": "null"
               }
             ],
-            "default": null,
-            "title": "Avg Price Per M2"
+            "default": null
           },
           "offers_active": {
             "anyOf": [
@@ -1725,8 +1596,7 @@
                 "type": "null"
               }
             ],
-            "default": null,
-            "title": "Offers Active"
+            "default": null
           },
           "offers_total": {
             "anyOf": [
@@ -1738,29 +1608,24 @@
               }
             ],
             "default": null,
-            "description": "Wszystkie oferty inwestycji wg serwisu, także archiwalne; lista offers jest ucięta przez limit.",
-            "title": "Offers Total"
+            "description": "Wszystkie oferty inwestycji wg serwisu, także archiwalne; lista offers jest ucięta przez limit."
           },
           "offers": {
             "items": {
               "$ref": "#/$defs/InvestmentOfferItem"
             },
-            "title": "Offers",
             "type": "array"
           },
           "offers_returned": {
             "description": "Ofert na liście offers.",
-            "title": "Offers Returned",
             "type": "integer"
           },
           "offers_omitted": {
             "description": "Ofert pominiętych przez limit.",
-            "title": "Offers Omitted",
             "type": "integer"
           },
           "truncated": {
             "description": "true: lista offers jest niepełna (offers_omitted > 0).",
-            "title": "Truncated",
             "type": "boolean"
           }
         },
@@ -1807,7 +1672,6 @@
         "required": [
           "name"
         ],
-        "title": "search_developersArguments",
         "type": "object"
       },
       "name": "search_developers",
@@ -1817,11 +1681,9 @@
             "properties": {
               "developer_slug": {
                 "description": "Identyfikator dewelopera dla get_developer.",
-                "title": "Developer Slug",
                 "type": "string"
               },
               "name": {
-                "title": "Name",
                 "type": "string"
               },
               "offer_count": {
@@ -1834,8 +1696,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Liczba ofert dewelopera wg serwisu.",
-                "title": "Offer Count"
+                "description": "Liczba ofert dewelopera wg serwisu."
               },
               "developer_url": {
                 "anyOf": [
@@ -1847,8 +1708,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Profil dewelopera na deweloperuch.pl: podaj go użytkownikowi jako link.",
-                "title": "Developer Url"
+                "description": "Profil dewelopera na deweloperuch.pl: podaj go użytkownikowi jako link."
               }
             },
             "required": [
@@ -1869,16 +1729,13 @@
                 "type": "null"
               }
             ],
-            "description": "Wszyscy pasujący deweloperzy; null, gdy wiadomo tylko, że jest ich więcej.",
-            "title": "Total"
+            "description": "Wszyscy pasujący deweloperzy; null, gdy wiadomo tylko, że jest ich więcej."
           },
           "returned": {
-            "title": "Returned",
             "type": "integer"
           },
           "truncated": {
             "description": "true: pasujących deweloperów jest więcej niż pokazano; co dalej, mówi hint.",
-            "title": "Truncated",
             "type": "boolean"
           },
           "hint": {
@@ -1890,14 +1747,12 @@
                 "type": "null"
               }
             ],
-            "default": null,
-            "title": "Hint"
+            "default": null
           },
           "items": {
             "items": {
               "$ref": "#/$defs/DeveloperItem"
             },
-            "title": "Items",
             "type": "array"
           }
         },
@@ -1944,7 +1799,6 @@
         "required": [
           "developer_slug"
         ],
-        "title": "get_developerArguments",
         "type": "object"
       },
       "name": "get_developer",
@@ -1953,11 +1807,9 @@
           "DeveloperBrief": {
             "properties": {
               "developer_slug": {
-                "title": "Developer Slug",
                 "type": "string"
               },
               "name": {
-                "title": "Name",
                 "type": "string"
               }
             },
@@ -1971,11 +1823,9 @@
           "DeveloperCityItem": {
             "properties": {
               "city": {
-                "title": "City",
                 "type": "string"
               },
               "city_slug": {
-                "title": "City Slug",
                 "type": "string"
               },
               "investments": {
@@ -1988,8 +1838,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Inwestycje z aktywnymi ofertami.",
-                "title": "Investments"
+                "description": "Inwestycje z aktywnymi ofertami."
               },
               "active_offers": {
                 "anyOf": [
@@ -2001,8 +1850,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Aktywne oferty dewelopera w mieście.",
-                "title": "Active Offers"
+                "description": "Aktywne oferty dewelopera w mieście."
               },
               "avg_price_per_m2": {
                 "anyOf": [
@@ -2014,8 +1862,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Średnia cena za m² aktywnych ofert wg serwisu albo liczona z inwestycji.",
-                "title": "Avg Price Per M2"
+                "description": "Średnia cena za m² aktywnych ofert wg serwisu albo liczona z inwestycji."
               }
             },
             "required": [
@@ -2028,11 +1875,9 @@
           "DeveloperInvestmentItem": {
             "properties": {
               "investment_slug": {
-                "title": "Investment Slug",
                 "type": "string"
               },
               "name": {
-                "title": "Name",
                 "type": "string"
               },
               "city": {
@@ -2044,8 +1889,7 @@
                     "type": "null"
                   }
                 ],
-                "default": null,
-                "title": "City"
+                "default": null
               },
               "city_slug": {
                 "anyOf": [
@@ -2056,12 +1900,10 @@
                     "type": "null"
                   }
                 ],
-                "default": null,
-                "title": "City Slug"
+                "default": null
               },
               "status": {
                 "description": "active (aktualna) albo archived (wycofana).",
-                "title": "Status",
                 "type": "string"
               },
               "active_offers": {
@@ -2074,8 +1916,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Aktywne oferty inwestycji.",
-                "title": "Active Offers"
+                "description": "Aktywne oferty inwestycji."
               },
               "total_offers": {
                 "anyOf": [
@@ -2087,8 +1928,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Aktywne i archiwalne oferty.",
-                "title": "Total Offers"
+                "description": "Aktywne i archiwalne oferty."
               },
               "avg_price": {
                 "anyOf": [
@@ -2100,8 +1940,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Średnia cena aktywnych ofert w PLN.",
-                "title": "Avg Price"
+                "description": "Średnia cena aktywnych ofert w PLN."
               },
               "avg_area_m2": {
                 "anyOf": [
@@ -2113,8 +1952,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Średni metraż aktywnych ofert.",
-                "title": "Avg Area M2"
+                "description": "Średni metraż aktywnych ofert."
               },
               "avg_price_per_m2": {
                 "anyOf": [
@@ -2126,8 +1964,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Cena za m² aktywnych ofert: ich łączna cena przez łączny metraż.",
-                "title": "Avg Price Per M2"
+                "description": "Cena za m² aktywnych ofert: ich łączna cena przez łączny metraż."
               },
               "investment_url": {
                 "anyOf": [
@@ -2139,8 +1976,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Strona inwestycji na deweloperuch.pl: podaj ją użytkownikowi jako link.",
-                "title": "Investment Url"
+                "description": "Strona inwestycji na deweloperuch.pl: podaj ją użytkownikowi jako link."
               }
             },
             "required": [
@@ -2163,8 +1999,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Aktywne oferty w zakresie city.",
-                "title": "Active Offers"
+                "description": "Aktywne oferty w zakresie city."
               },
               "cities": {
                 "anyOf": [
@@ -2176,8 +2011,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Miasta z aktywnymi ofertami w zakresie city (lista cities obejmuje zawsze wszystkie miasta dewelopera).",
-                "title": "Cities"
+                "description": "Miasta z aktywnymi ofertami w zakresie city (lista cities obejmuje zawsze wszystkie miasta dewelopera)."
               },
               "avg_price": {
                 "anyOf": [
@@ -2189,8 +2023,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Średnia cena aktywnych ofert w PLN.",
-                "title": "Avg Price"
+                "description": "Średnia cena aktywnych ofert w PLN."
               },
               "avg_area_m2": {
                 "anyOf": [
@@ -2202,8 +2035,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Średni metraż aktywnych ofert.",
-                "title": "Avg Area M2"
+                "description": "Średni metraż aktywnych ofert."
               },
               "avg_price_per_m2": {
                 "anyOf": [
@@ -2215,8 +2047,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Średnia cena za m² aktywnych ofert: ceny za m² inwestycji ważone liczbą ich ofert (jak w serwisie), liczona z inwestycji; dla jednego miasta może różnić się o 1 zł od wiersza w cities i nie jest ilorazem avg_price / avg_area_m2.",
-                "title": "Avg Price Per M2"
+                "description": "Średnia cena za m² aktywnych ofert: ceny za m² inwestycji ważone liczbą ich ofert (jak w serwisie), liczona z inwestycji; dla jednego miasta może różnić się o 1 zł od wiersza w cities i nie jest ilorazem avg_price / avg_area_m2."
               }
             },
             "title": "DeveloperSummaryItem",
@@ -2237,12 +2068,10 @@
               }
             ],
             "default": null,
-            "description": "Profil dewelopera na deweloperuch.pl: podaj go użytkownikowi jako link.",
-            "title": "Developer Url"
+            "description": "Profil dewelopera na deweloperuch.pl: podaj go użytkownikowi jako link."
           },
           "city_slug": {
             "description": "Zakres summary i investments: miasto albo polska.",
-            "title": "City Slug",
             "type": "string"
           },
           "summary": {
@@ -2250,21 +2079,17 @@
           },
           "investments_total": {
             "description": "Wszystkie inwestycje z aktywnymi ofertami.",
-            "title": "Investments Total",
             "type": "integer"
           },
           "investments_returned": {
-            "title": "Investments Returned",
             "type": "integer"
           },
           "investments_omitted": {
             "description": "Inwestycji pominiętych przez limit.",
-            "title": "Investments Omitted",
             "type": "integer"
           },
           "truncated": {
             "description": "true: lista investments jest niepełna.",
-            "title": "Truncated",
             "type": "boolean"
           },
           "hint": {
@@ -2276,14 +2101,12 @@
                 "type": "null"
               }
             ],
-            "default": null,
-            "title": "Hint"
+            "default": null
           },
           "investments": {
             "items": {
               "$ref": "#/$defs/DeveloperInvestmentItem"
             },
-            "title": "Investments",
             "type": "array"
           },
           "cities": {
@@ -2291,7 +2114,6 @@
             "items": {
               "$ref": "#/$defs/DeveloperCityItem"
             },
-            "title": "Cities",
             "type": "array"
           }
         },
@@ -2397,7 +2219,6 @@
         "required": [
           "city"
         ],
-        "title": "get_market_statisticsArguments",
         "type": "object"
       },
       "name": "get_market_statistics",
@@ -2407,7 +2228,6 @@
             "properties": {
               "developer_slug": {
                 "description": "Identyfikator dewelopera: inwestycje i ceny daje get_developer (city = city_slug wyniku).",
-                "title": "Developer Slug",
                 "type": "string"
               },
               "developer_name": {
@@ -2420,16 +2240,13 @@
                   }
                 ],
                 "default": null,
-                "description": "Nazwa dewelopera.",
-                "title": "Developer Name"
+                "description": "Nazwa dewelopera."
               },
               "offers": {
                 "description": "Pasujące aktywne oferty dewelopera w mieście.",
-                "title": "Offers",
                 "type": "integer"
               },
               "investments": {
-                "title": "Investments",
                 "type": "integer"
               },
               "median_price_per_m2": {
@@ -2442,8 +2259,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Mediana ceny za m² w PLN.",
-                "title": "Median Price Per M2"
+                "description": "Mediana ceny za m² w PLN."
               },
               "developer_url": {
                 "anyOf": [
@@ -2455,8 +2271,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Profil dewelopera na deweloperuch.pl: podaj go użytkownikowi jako link.",
-                "title": "Developer Url"
+                "description": "Profil dewelopera na deweloperuch.pl: podaj go użytkownikowi jako link."
               }
             },
             "required": [
@@ -2477,8 +2292,7 @@
                   {
                     "type": "number"
                   }
-                ],
-                "title": "Min"
+                ]
               },
               "p25": {
                 "anyOf": [
@@ -2488,8 +2302,7 @@
                   {
                     "type": "number"
                   }
-                ],
-                "title": "P25"
+                ]
               },
               "median": {
                 "anyOf": [
@@ -2499,8 +2312,7 @@
                   {
                     "type": "number"
                   }
-                ],
-                "title": "Median"
+                ]
               },
               "p75": {
                 "anyOf": [
@@ -2510,8 +2322,7 @@
                   {
                     "type": "number"
                   }
-                ],
-                "title": "P75"
+                ]
               },
               "max": {
                 "anyOf": [
@@ -2521,8 +2332,7 @@
                   {
                     "type": "number"
                   }
-                ],
-                "title": "Max"
+                ]
               }
             },
             "required": [
@@ -2538,7 +2348,6 @@
         },
         "properties": {
           "city_slug": {
-            "title": "City Slug",
             "type": "string"
           },
           "as_of": {
@@ -2552,22 +2361,18 @@
               }
             ],
             "default": null,
-            "description": "Dzień, na który serwis podał oferty (może być wczorajszy): podawaj go przy liczbach.",
-            "title": "As Of"
+            "description": "Dzień, na który serwis podał oferty (może być wczorajszy): podawaj go przy liczbach."
           },
           "offers": {
             "description": "Pasujące aktywne oferty.",
-            "title": "Offers",
             "type": "integer"
           },
           "investments": {
             "description": "Inwestycje z pasującymi ofertami.",
-            "title": "Investments",
             "type": "integer"
           },
           "developers": {
             "description": "Wszyscy deweloperzy z pasującymi ofertami.",
-            "title": "Developers",
             "type": "integer"
           },
           "price": {
@@ -2611,20 +2416,16 @@
             "items": {
               "$ref": "#/$defs/DeveloperShareItem"
             },
-            "title": "Top Developers",
             "type": "array"
           },
           "developers_returned": {
-            "title": "Developers Returned",
             "type": "integer"
           },
           "developers_omitted": {
-            "title": "Developers Omitted",
             "type": "integer"
           },
           "truncated": {
             "description": "true: deweloperów jest więcej niż w top_developers.",
-            "title": "Truncated",
             "type": "boolean"
           },
           "hint": {
@@ -2636,8 +2437,7 @@
                 "type": "null"
               }
             ],
-            "default": null,
-            "title": "Hint"
+            "default": null
           },
           "list_url": {
             "anyOf": [
@@ -2649,8 +2449,7 @@
               }
             ],
             "default": null,
-            "description": "Lista tych ofert na deweloperuch.pl (te same filtry ceny i metrażu): podaj ją użytkownikowi jako link.",
-            "title": "List Url"
+            "description": "Lista tych ofert na deweloperuch.pl (te same filtry ceny i metrażu): podaj ją użytkownikowi jako link."
           }
         },
         "required": [
@@ -2704,7 +2503,6 @@
         "required": [
           "city"
         ],
-        "title": "get_transaction_statisticsArguments",
         "type": "object"
       },
       "name": "get_transaction_statistics",
@@ -2714,12 +2512,10 @@
             "properties": {
               "period": {
                 "description": "Miesiąc (2025-08) albo kwartał (2025-Q3).",
-                "title": "Period",
                 "type": "string"
               },
               "transactions": {
                 "description": "Liczba transakcji w okresie (w najnowszych okresach zaniżona, zob. note).",
-                "title": "Transactions",
                 "type": "integer"
               },
               "incomplete": {
@@ -2732,8 +2528,7 @@
                   }
                 ],
                 "default": null,
-                "description": "true: okres ma mniej niż połowę zwykłej liczby transakcji, bo dane RCN są jeszcze niepełne; nie wyciągaj wniosków z jego cen ani liczby transakcji. Pole jest tylko przy takich okresach.",
-                "title": "Incomplete"
+                "description": "true: okres ma mniej niż połowę zwykłej liczby transakcji, bo dane RCN są jeszcze niepełne; nie wyciągaj wniosków z jego cen ani liczby transakcji. Pole jest tylko przy takich okresach."
               },
               "median_price_per_m2": {
                 "anyOf": [
@@ -2745,8 +2540,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Mediana ceny transakcyjnej 1 m² w PLN.",
-                "title": "Median Price Per M2"
+                "description": "Mediana ceny transakcyjnej 1 m² w PLN."
               },
               "average_price_per_m2": {
                 "anyOf": [
@@ -2758,8 +2552,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Średnia cena transakcyjna 1 m² w PLN (tylko granularity=month).",
-                "title": "Average Price Per M2"
+                "description": "Średnia cena transakcyjna 1 m² w PLN (tylko granularity=month)."
               },
               "median_area_m2": {
                 "anyOf": [
@@ -2771,8 +2564,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Mediana metrażu w m² (tylko granularity=month).",
-                "title": "Median Area M2"
+                "description": "Mediana metrażu w m² (tylko granularity=month)."
               },
               "median_price": {
                 "anyOf": [
@@ -2784,8 +2576,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Mediana ceny transakcyjnej mieszkania w PLN (tylko granularity=month).",
-                "title": "Median Price"
+                "description": "Mediana ceny transakcyjnej mieszkania w PLN (tylko granularity=month)."
               }
             },
             "required": [
@@ -2798,32 +2589,26 @@
         },
         "properties": {
           "city_slug": {
-            "title": "City Slug",
             "type": "string"
           },
           "granularity": {
             "description": "month (miesiące) albo quarter (kwartały).",
-            "title": "Granularity",
             "type": "string"
           },
           "total": {
             "description": "Wszystkie okresy, które serwis ma dla miasta.",
-            "title": "Total",
             "type": "integer"
           },
           "returned": {
             "description": "Okresy w wyniku: ostatnie z nich.",
-            "title": "Returned",
             "type": "integer"
           },
           "truncated": {
             "description": "true: są starsze okresy niż pokazane; co dalej, mówi hint.",
-            "title": "Truncated",
             "type": "boolean"
           },
           "available_from": {
             "description": "Najstarszy okres, jaki ma serwis.",
-            "title": "Available From",
             "type": "string"
           },
           "last_complete_period": {
@@ -2836,8 +2621,7 @@
               }
             ],
             "default": null,
-            "description": "Najnowszy okres ze zwykłą liczbą transakcji (nie incomplete), pokazany lub nie; na nim kończ trend, choć jego dane mogą się jeszcze zmienić. Brak pola: za krótka historia albo za mało transakcji, by to ocenić.",
-            "title": "Last Complete Period"
+            "description": "Najnowszy okres ze zwykłą liczbą transakcji (nie incomplete), pokazany lub nie; na nim kończ trend, choć jego dane mogą się jeszcze zmienić. Brak pola: za krótka historia albo za mało transakcji, by to ocenić."
           },
           "hint": {
             "anyOf": [
@@ -2849,12 +2633,10 @@
               }
             ],
             "default": null,
-            "description": "Co zrobić dalej: gdy wynik jest obcięty, ma okresy incomplete albo za mało transakcji, by je ocenić.",
-            "title": "Hint"
+            "description": "Co zrobić dalej: gdy wynik jest obcięty, ma okresy incomplete albo za mało transakcji, by je ocenić."
           },
           "note": {
             "description": "Uwaga do danych: najnowsze okresy są niepełne.",
-            "title": "Note",
             "type": "string"
           },
           "stats_url": {
@@ -2867,15 +2649,13 @@
               }
             ],
             "default": null,
-            "description": "Strona statystyk transakcji na deweloperuch.pl dla ludzi: podaj ją użytkownikowi jako link.",
-            "title": "Stats Url"
+            "description": "Strona statystyk transakcji na deweloperuch.pl dla ludzi: podaj ją użytkownikowi jako link."
           },
           "periods": {
             "description": "Okresy od najstarszego; okres bez transakcji nie ma cen ani metrażu.",
             "items": {
               "$ref": "#/$defs/TransactionPeriodItem"
             },
-            "title": "Periods",
             "type": "array"
           }
         },
@@ -2997,7 +2777,6 @@
             "title": "Wskaźnik"
           }
         },
-        "title": "rank_locationsArguments",
         "type": "object"
       },
       "name": "rank_locations",
@@ -3007,7 +2786,6 @@
             "properties": {
               "name": {
                 "description": "Nazwa miejscowości albo powiatu.",
-                "title": "Name",
                 "type": "string"
               },
               "city_slug": {
@@ -3020,8 +2798,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Slug miejscowości (level=city), w tym samym formacie co city_slug z search_locations.",
-                "title": "City Slug"
+                "description": "Slug miejscowości (level=city), w tym samym formacie co city_slug z search_locations."
               },
               "powiat_id": {
                 "anyOf": [
@@ -3033,8 +2810,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Identyfikator powiatu w serwisie (level=powiat), informacyjny: żadne narzędzie go nie przyjmuje.",
-                "title": "Powiat Id"
+                "description": "Identyfikator powiatu w serwisie (level=powiat), informacyjny: żadne narzędzie go nie przyjmuje."
               },
               "transaction_count": {
                 "anyOf": [
@@ -3046,8 +2822,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Liczba transakcji wg serwisu: dla powiatu w okresie period_start–period_end, dla miejscowości w okresie, którego serwis nie podaje.",
-                "title": "Transaction Count"
+                "description": "Liczba transakcji wg serwisu: dla powiatu w okresie period_start–period_end, dla miejscowości w okresie, którego serwis nie podaje."
               },
               "price_per_m2": {
                 "anyOf": [
@@ -3059,8 +2834,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Cena transakcyjna za m² w PLN, podana przez serwis.",
-                "title": "Price Per M2"
+                "description": "Cena transakcyjna za m² w PLN, podana przez serwis."
               },
               "area_m2": {
                 "anyOf": [
@@ -3072,8 +2846,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Metraż w m², podany przez serwis.",
-                "title": "Area M2"
+                "description": "Metraż w m², podany przez serwis."
               },
               "price": {
                 "anyOf": [
@@ -3085,8 +2858,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Cena transakcyjna w PLN, podana przez serwis.",
-                "title": "Price"
+                "description": "Cena transakcyjna w PLN, podana przez serwis."
               },
               "value": {
                 "anyOf": [
@@ -3098,8 +2870,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Wartość wskaźnika (indicator) w jednostce unit za okres period.",
-                "title": "Value"
+                "description": "Wartość wskaźnika (indicator) w jednostce unit za okres period."
               },
               "stats_url": {
                 "anyOf": [
@@ -3111,8 +2882,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Link do strony wskaźnika miasta na deweloperuch.pl (tylko z indicator): podaj go użytkownikowi.",
-                "title": "Stats Url"
+                "description": "Link do strony wskaźnika miasta na deweloperuch.pl (tylko z indicator): podaj go użytkownikowi."
               }
             },
             "required": [
@@ -3125,12 +2895,10 @@
         "properties": {
           "level": {
             "description": "city (miejscowości) albo powiat (powiaty).",
-            "title": "Level",
             "type": "string"
           },
           "sort": {
             "description": "Kolejność rankingu, jak w argumencie sort.",
-            "title": "Sort",
             "type": "string"
           },
           "min_transactions": {
@@ -3143,8 +2911,7 @@
               }
             ],
             "default": null,
-            "description": "Zastosowany próg: min_transactions z argumentu, a bez niego domyślny: 20 przy sortowaniu po cenie, 0 przy transactions_desc (0 = wszystkie miejsca). Brak przy indicator.",
-            "title": "Min Transactions"
+            "description": "Zastosowany próg: min_transactions z argumentu, a bez niego domyślny: 20 przy sortowaniu po cenie, 0 przy transactions_desc (0 = wszystkie miejsca). Brak przy indicator."
           },
           "market": {
             "anyOf": [
@@ -3156,8 +2923,7 @@
               }
             ],
             "default": null,
-            "description": "Rynek rankingu powiatów: secondary, primary albo all.",
-            "title": "Market"
+            "description": "Rynek rankingu powiatów: secondary, primary albo all."
           },
           "period_start": {
             "anyOf": [
@@ -3169,8 +2935,7 @@
               }
             ],
             "default": null,
-            "description": "Pierwszy dzień okresu transakcji powiatów (RRRR-MM-01).",
-            "title": "Period Start"
+            "description": "Pierwszy dzień okresu transakcji powiatów (RRRR-MM-01)."
           },
           "period_end": {
             "anyOf": [
@@ -3182,8 +2947,7 @@
               }
             ],
             "default": null,
-            "description": "Ostatni miesiąc okresu transakcji powiatów (RRRR-MM), wliczony w okres.",
-            "title": "Period End"
+            "description": "Ostatni miesiąc okresu transakcji powiatów (RRRR-MM), wliczony w okres."
           },
           "indicator": {
             "anyOf": [
@@ -3195,8 +2959,7 @@
               }
             ],
             "default": null,
-            "description": "Wskaźnik rankingu, jak w argumencie.",
-            "title": "Indicator"
+            "description": "Wskaźnik rankingu, jak w argumencie."
           },
           "unit": {
             "anyOf": [
@@ -3208,8 +2971,7 @@
               }
             ],
             "default": null,
-            "description": "Jednostka value: %, PLN/mies., mieszkania (suma 12 miesięcy), m², osoby albo PLN/m².",
-            "title": "Unit"
+            "description": "Jednostka value: %, PLN/mies., mieszkania (suma 12 miesięcy), m², osoby albo PLN/m²."
           },
           "period": {
             "anyOf": [
@@ -3221,22 +2983,18 @@
               }
             ],
             "default": null,
-            "description": "Okres wartości wskaźnika: miesiąc (RRRR-MM), kwartał (RRRR-Qn) albo rok (RRRR); dla dwellings_completed i dwellings_started ostatni miesiąc okna 12 miesięcy.",
-            "title": "Period"
+            "description": "Okres wartości wskaźnika: miesiąc (RRRR-MM), kwartał (RRRR-Qn) albo rok (RRRR); dla dwellings_completed i dwellings_started ostatni miesiąc okna 12 miesięcy."
           },
           "total": {
             "description": "Wszystkie miejsca spełniające kryteria: z co najmniej min_transactions transakcji, z danymi dla market albo z wartością wskaźnika.",
-            "title": "Total",
             "type": "integer"
           },
           "returned": {
             "description": "Pozycje w items: pierwsze z rankingu.",
-            "title": "Returned",
             "type": "integer"
           },
           "truncated": {
             "description": "true: miejsc jest więcej, niż pokazano; co dalej, mówi hint.",
-            "title": "Truncated",
             "type": "boolean"
           },
           "hint": {
@@ -3249,8 +3007,7 @@
               }
             ],
             "default": null,
-            "description": "Co zrobić, gdy wynik jest obcięty albo pusty, oraz co pominięto: małe miejsca przy sortowaniu po cenie (domyślny próg), powiaty bez danych dla market, miasta bez wskaźnika.",
-            "title": "Hint"
+            "description": "Co zrobić, gdy wynik jest obcięty albo pusty, oraz co pominięto: małe miejsca przy sortowaniu po cenie (domyślny próg), powiaty bez danych dla market, miasta bez wskaźnika."
           },
           "ranking_url": {
             "anyOf": [
@@ -3262,14 +3019,12 @@
               }
             ],
             "default": null,
-            "description": "Strona rankingu miast na deweloperuch.pl (tylko level=city bez indicator): podaj ją użytkownikowi jako link.",
-            "title": "Ranking Url"
+            "description": "Strona rankingu miast na deweloperuch.pl (tylko level=city bez indicator): podaj ją użytkownikowi jako link."
           },
           "items": {
             "items": {
               "$ref": "#/$defs/RankedLocationItem"
             },
-            "title": "Items",
             "type": "array"
           }
         },
@@ -3318,7 +3073,6 @@
         "required": [
           "building_slug"
         ],
-        "title": "get_buildingArguments",
         "type": "object"
       },
       "name": "get_building",
@@ -3336,22 +3090,18 @@
                   }
                 ],
                 "default": null,
-                "description": "Promień okolicy budynku w km.",
-                "title": "Radius Km"
+                "description": "Promień okolicy budynku w km."
               },
               "total": {
                 "description": "Wszystkie kwartały, które ma serwis (0: brak trendu).",
-                "title": "Total",
                 "type": "integer"
               },
               "returned": {
                 "description": "Kwartały w wyniku: najnowsze z nich.",
-                "title": "Returned",
                 "type": "integer"
               },
               "truncated": {
                 "description": "true: są starsze kwartały niż pokazane.",
-                "title": "Truncated",
                 "type": "boolean"
               },
               "quarters": {
@@ -3359,7 +3109,6 @@
                 "items": {
                   "$ref": "#/$defs/TrendQuarterItem"
                 },
-                "title": "Quarters",
                 "type": "array"
               }
             },
@@ -3384,8 +3133,7 @@
                     "type": "null"
                   }
                 ],
-                "default": null,
-                "title": "Date"
+                "default": null
               },
               "price": {
                 "anyOf": [
@@ -3397,8 +3145,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Cena transakcyjna (za tyle lokal sprzedano, nie ofertowa) w walucie currency (domyślnie PLN).",
-                "title": "Price"
+                "description": "Cena transakcyjna (za tyle lokal sprzedano, nie ofertowa) w walucie currency (domyślnie PLN)."
               },
               "price_per_m2": {
                 "anyOf": [
@@ -3410,8 +3157,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Cena transakcyjna za m² w walucie currency (domyślnie PLN).",
-                "title": "Price Per M2"
+                "description": "Cena transakcyjna za m² w walucie currency (domyślnie PLN)."
               },
               "currency": {
                 "anyOf": [
@@ -3423,8 +3169,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Waluta; brak pola = PLN.",
-                "title": "Currency"
+                "description": "Waluta; brak pola = PLN."
               },
               "market": {
                 "anyOf": [
@@ -3436,8 +3181,7 @@
                   }
                 ],
                 "default": null,
-                "description": "primary (rynek pierwotny) albo secondary (rynek wtórny).",
-                "title": "Market"
+                "description": "primary (rynek pierwotny) albo secondary (rynek wtórny)."
               },
               "classification": {
                 "anyOf": [
@@ -3449,8 +3193,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Rodzaj transakcji wg serwisu: regular (zwykła), share (udział), bulk (hurtowa), government (rządowa), enforcement (egzekucja), discount (z bonifikatą), anomaly_low albo anomaly_high (cena odstająca w dół albo w górę).",
-                "title": "Classification"
+                "description": "Rodzaj transakcji wg serwisu: regular (zwykła), share (udział), bulk (hurtowa), government (rządowa), enforcement (egzekucja), discount (z bonifikatą), anomaly_low albo anomaly_high (cena odstająca w dół albo w górę)."
               },
               "buyer": {
                 "anyOf": [
@@ -3462,8 +3205,7 @@
                   }
                 ],
                 "default": null,
-                "description": "natural_person (osoba fizyczna) albo legal_person (osoba prawna, np. firma).",
-                "title": "Buyer"
+                "description": "natural_person (osoba fizyczna) albo legal_person (osoba prawna, np. firma)."
               },
               "seller": {
                 "anyOf": [
@@ -3475,8 +3217,7 @@
                   }
                 ],
                 "default": null,
-                "description": "natural_person (osoba fizyczna) albo legal_person (osoba prawna, np. firma).",
-                "title": "Seller"
+                "description": "natural_person (osoba fizyczna) albo legal_person (osoba prawna, np. firma)."
               },
               "share": {
                 "anyOf": [
@@ -3488,8 +3229,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Sprzedany udział w lokalu (np. 1/2), tylko gdy nie cały lokal.",
-                "title": "Share"
+                "description": "Sprzedany udział w lokalu (np. 1/2), tylko gdy nie cały lokal."
               }
             },
             "title": "TransactionItem",
@@ -3499,7 +3239,6 @@
             "properties": {
               "period": {
                 "description": "Kwartał, np. 2025-Q3.",
-                "title": "Period",
                 "type": "string"
               },
               "avg_price_per_m2": {
@@ -3512,8 +3251,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Średnia cena za m² w PLN.",
-                "title": "Avg Price Per M2"
+                "description": "Średnia cena za m² w PLN."
               },
               "transactions": {
                 "anyOf": [
@@ -3525,8 +3263,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Liczba transakcji w kwartale.",
-                "title": "Transactions"
+                "description": "Liczba transakcji w kwartale."
               }
             },
             "required": [
@@ -3547,8 +3284,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Piętro wg rejestru cen.",
-                "title": "Floor"
+                "description": "Piętro wg rejestru cen."
               },
               "rooms": {
                 "anyOf": [
@@ -3560,8 +3296,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Liczba pokoi wg rejestru cen.",
-                "title": "Rooms"
+                "description": "Liczba pokoi wg rejestru cen."
               },
               "area_m2": {
                 "anyOf": [
@@ -3573,15 +3308,13 @@
                   }
                 ],
                 "default": null,
-                "description": "Powierzchnia lokalu w m².",
-                "title": "Area M2"
+                "description": "Powierzchnia lokalu w m²."
               },
               "transactions": {
                 "description": "Transakcje lokalu od najstarszej.",
                 "items": {
                   "$ref": "#/$defs/TransactionItem"
                 },
-                "title": "Transactions",
                 "type": "array"
               }
             },
@@ -3595,7 +3328,6 @@
         "properties": {
           "building_slug": {
             "description": "Identyfikator do ponownego get_building.",
-            "title": "Building Slug",
             "type": "string"
           },
           "name": {
@@ -3608,8 +3340,7 @@
               }
             ],
             "default": null,
-            "description": "Adres budynku wg rejestru cen; brak pola: rejestr nie podaje adresu (miejscowość w city).",
-            "title": "Name"
+            "description": "Adres budynku wg rejestru cen; brak pola: rejestr nie podaje adresu (miejscowość w city)."
           },
           "building_url": {
             "anyOf": [
@@ -3621,17 +3352,14 @@
               }
             ],
             "default": null,
-            "description": "Strona budynku z cenami transakcyjnymi na deweloperuch.pl: podaj ją użytkownikowi jako link.",
-            "title": "Building Url"
+            "description": "Strona budynku z cenami transakcyjnymi na deweloperuch.pl: podaj ją użytkownikowi jako link."
           },
           "city": {
             "description": "Miasto budynku.",
-            "title": "City",
             "type": "string"
           },
           "city_slug": {
             "description": "city_slug jak w search_locations.",
-            "title": "City Slug",
             "type": "string"
           },
           "street": {
@@ -3644,8 +3372,7 @@
               }
             ],
             "default": null,
-            "description": "Ulica, tylko gdy inna niż name.",
-            "title": "Street"
+            "description": "Ulica, tylko gdy inna niż name."
           },
           "lat": {
             "anyOf": [
@@ -3657,8 +3384,7 @@
               }
             ],
             "default": null,
-            "description": "Współrzędne budynku (WGS84).",
-            "title": "Lat"
+            "description": "Współrzędne budynku (WGS84)."
           },
           "lng": {
             "anyOf": [
@@ -3670,8 +3396,7 @@
               }
             ],
             "default": null,
-            "description": "Współrzędne budynku (WGS84).",
-            "title": "Lng"
+            "description": "Współrzędne budynku (WGS84)."
           },
           "avg_price": {
             "anyOf": [
@@ -3683,8 +3408,7 @@
               }
             ],
             "default": null,
-            "description": "Średnia cena transakcyjna lokalu w PLN, podana przez serwis.",
-            "title": "Avg Price"
+            "description": "Średnia cena transakcyjna lokalu w PLN, podana przez serwis."
           },
           "avg_area_m2": {
             "anyOf": [
@@ -3696,8 +3420,7 @@
               }
             ],
             "default": null,
-            "description": "Średnia powierzchnia lokalu w m², podana przez serwis.",
-            "title": "Avg Area M2"
+            "description": "Średnia powierzchnia lokalu w m², podana przez serwis."
           },
           "avg_price_per_m2": {
             "anyOf": [
@@ -3709,8 +3432,7 @@
               }
             ],
             "default": null,
-            "description": "Średnia cena za m² w PLN, podana przez serwis.",
-            "title": "Avg Price Per M2"
+            "description": "Średnia cena za m² w PLN, podana przez serwis."
           },
           "first_transaction_date": {
             "anyOf": [
@@ -3723,8 +3445,7 @@
               }
             ],
             "default": null,
-            "description": "Data najstarszej transakcji w budynku.",
-            "title": "First Transaction Date"
+            "description": "Data najstarszej transakcji w budynku."
           },
           "last_transaction_date": {
             "anyOf": [
@@ -3737,17 +3458,14 @@
               }
             ],
             "default": null,
-            "description": "Data najnowszej transakcji w budynku.",
-            "title": "Last Transaction Date"
+            "description": "Data najnowszej transakcji w budynku."
           },
           "units_total": {
             "description": "Wszystkie lokale budynku w rejestrze cen.",
-            "title": "Units Total",
             "type": "integer"
           },
           "transactions_total": {
             "description": "Wszystkie transakcje lokali budynku.",
-            "title": "Transactions Total",
             "type": "integer"
           },
           "non_regular_transactions": {
@@ -3763,30 +3481,25 @@
               }
             ],
             "default": null,
-            "description": "Transakcje z classification innym niż regular w całym budynku: liczba wg rodzaju (słowa jak w classification), np. {\"share\": 1}; brak pola: brak takich transakcji. To nie zwykła sprzedaż całego lokalu po cenie rynkowej: nie uśredniaj ich ze zwykłymi. Średnie avg_* serwisu prawdopodobnie ich nie obejmują (sprawdzone w jednym budynku).",
-            "title": "Non Regular Transactions"
+            "description": "Transakcje z classification innym niż regular w całym budynku: liczba wg rodzaju (słowa jak w classification), np. {\"share\": 1}; brak pola: brak takich transakcji. To nie zwykła sprzedaż całego lokalu po cenie rynkowej: nie uśredniaj ich ze zwykłymi. Średnie avg_* serwisu prawdopodobnie ich nie obejmują (sprawdzone w jednym budynku)."
           },
           "units": {
             "description": "Lokale od tego z najnowszą transakcją.",
             "items": {
               "$ref": "#/$defs/UnitItem"
             },
-            "title": "Units",
             "type": "array"
           },
           "units_returned": {
             "description": "Lokali na liście units.",
-            "title": "Units Returned",
             "type": "integer"
           },
           "units_omitted": {
             "description": "Lokali pominiętych przez limit.",
-            "title": "Units Omitted",
             "type": "integer"
           },
           "truncated": {
             "description": "true: lista units jest niepełna (units_omitted > 0).",
-            "title": "Truncated",
             "type": "boolean"
           },
           "hint": {
@@ -3799,8 +3512,7 @@
               }
             ],
             "default": null,
-            "description": "Co zrobić dalej albo czego brakuje w wyniku, np. brak trendu w okolicy budynku.",
-            "title": "Hint"
+            "description": "Co zrobić dalej albo czego brakuje w wyniku, np. brak trendu w okolicy budynku."
           },
           "neighbourhood_trend": {
             "anyOf": [
@@ -3889,7 +3601,6 @@
           "lng",
           "area_m2"
         ],
-        "title": "estimate_property_valueArguments",
         "type": "object"
       },
       "name": "estimate_property_value",
@@ -3907,8 +3618,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Ulica i numer budynku.",
-                "title": "Address"
+                "description": "Ulica i numer budynku."
               },
               "date": {
                 "anyOf": [
@@ -3921,8 +3631,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Data transakcji.",
-                "title": "Date"
+                "description": "Data transakcji."
               },
               "price": {
                 "anyOf": [
@@ -3934,8 +3643,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Cena transakcyjna w PLN (nie ofertowa).",
-                "title": "Price"
+                "description": "Cena transakcyjna w PLN (nie ofertowa)."
               },
               "area_m2": {
                 "anyOf": [
@@ -3947,8 +3655,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Metraż w m².",
-                "title": "Area M2"
+                "description": "Metraż w m²."
               },
               "price_per_m2": {
                 "anyOf": [
@@ -3960,8 +3667,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Cena transakcyjna za m² w PLN.",
-                "title": "Price Per M2"
+                "description": "Cena transakcyjna za m² w PLN."
               },
               "floor": {
                 "anyOf": [
@@ -3973,8 +3679,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Piętro.",
-                "title": "Floor"
+                "description": "Piętro."
               },
               "distance_m": {
                 "anyOf": [
@@ -3986,8 +3691,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Przybliżona odległość od wycenianego punktu w m (do 50 m).",
-                "title": "Distance M"
+                "description": "Przybliżona odległość od wycenianego punktu w m (do 50 m)."
               },
               "market": {
                 "anyOf": [
@@ -3999,8 +3703,7 @@
                   }
                 ],
                 "default": null,
-                "description": "primary (rynek pierwotny) albo secondary (rynek wtórny).",
-                "title": "Market"
+                "description": "primary (rynek pierwotny) albo secondary (rynek wtórny)."
               },
               "building_slug": {
                 "anyOf": [
@@ -4012,8 +3715,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Identyfikator budynku: building_slug dla get_building.",
-                "title": "Building Slug"
+                "description": "Identyfikator budynku: building_slug dla get_building."
               }
             },
             "title": "ComparableItem",
@@ -4031,8 +3733,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Liczba transakcji wg serwisu.",
-                "title": "Count"
+                "description": "Liczba transakcji wg serwisu."
               },
               "median_price_per_m2": {
                 "anyOf": [
@@ -4044,8 +3745,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Mediana ceny za m² w PLN.",
-                "title": "Median Price Per M2"
+                "description": "Mediana ceny za m² w PLN."
               },
               "average_price_per_m2": {
                 "anyOf": [
@@ -4057,8 +3757,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Średnia cena za m² w PLN.",
-                "title": "Average Price Per M2"
+                "description": "Średnia cena za m² w PLN."
               },
               "min_price_per_m2": {
                 "anyOf": [
@@ -4070,8 +3769,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Najniższa cena za m² w PLN.",
-                "title": "Min Price Per M2"
+                "description": "Najniższa cena za m² w PLN."
               },
               "max_price_per_m2": {
                 "anyOf": [
@@ -4083,8 +3781,7 @@
                   }
                 ],
                 "default": null,
-                "description": "Najwyższa cena za m² w PLN.",
-                "title": "Max Price Per M2"
+                "description": "Najwyższa cena za m² w PLN."
               }
             },
             "title": "PriceStatsItem",
@@ -4093,16 +3790,13 @@
         },
         "properties": {
           "lat": {
-            "title": "Lat",
             "type": "number"
           },
           "lng": {
-            "title": "Lng",
             "type": "number"
           },
           "area_m2": {
             "description": "Metraż podany w zapytaniu w m².",
-            "title": "Area M2",
             "type": "number"
           },
           "estimated_value": {
@@ -4114,8 +3808,7 @@
                 "type": "null"
               }
             ],
-            "description": "Szacowana wartość mieszkania w PLN podana przez serwis: przybliżenie, nie operat szacunkowy. null: serwis nie podał wyceny.",
-            "title": "Estimated Value"
+            "description": "Szacowana wartość mieszkania w PLN podana przez serwis: przybliżenie, nie operat szacunkowy. null: serwis nie podał wyceny."
           },
           "low_confidence": {
             "anyOf": [
@@ -4127,8 +3820,7 @@
               }
             ],
             "default": null,
-            "description": "true: wycena o niskiej wiarygodności (mniej niż 5 transakcji porównawczych); hint mówi, na czym się opiera. Podaj ją tylko jako orientacyjną, z zastrzeżeniem z hint. Jest przy każdej wycenie, brak przy estimated_value=null.",
-            "title": "Low Confidence"
+            "description": "true: wycena o niskiej wiarygodności (mniej niż 5 transakcji porównawczych); hint mówi, na czym się opiera. Podaj ją tylko jako orientacyjną, z zastrzeżeniem z hint. Jest przy każdej wycenie, brak przy estimated_value=null."
           },
           "price_per_m2": {
             "anyOf": [
@@ -4140,8 +3832,7 @@
               }
             ],
             "default": null,
-            "description": "Szacowana cena za m² w PLN.",
-            "title": "Price Per M2"
+            "description": "Szacowana cena za m² w PLN."
           },
           "radius_m": {
             "anyOf": [
@@ -4153,8 +3844,7 @@
               }
             ],
             "default": null,
-            "description": "Promień w metrach, z którego są transakcje porównawcze.",
-            "title": "Radius M"
+            "description": "Promień w metrach, z którego są transakcje porównawcze."
           },
           "period_months": {
             "anyOf": [
@@ -4166,8 +3856,7 @@
               }
             ],
             "default": null,
-            "description": "Z ilu ostatnich miesięcy są transakcje porównawcze.",
-            "title": "Period Months"
+            "description": "Z ilu ostatnich miesięcy są transakcje porównawcze."
           },
           "stats": {
             "anyOf": [
@@ -4183,22 +3872,18 @@
           },
           "comparables_total": {
             "description": "Wszystkie transakcje porównawcze serwisu.",
-            "title": "Comparables Total",
             "type": "integer"
           },
           "comparables_returned": {
             "description": "Transakcji na liście comparables.",
-            "title": "Comparables Returned",
             "type": "integer"
           },
           "comparables_omitted": {
             "description": "Transakcji pominiętych przez limit.",
-            "title": "Comparables Omitted",
             "type": "integer"
           },
           "truncated": {
             "description": "true: lista comparables jest niepełna (comparables_omitted > 0).",
-            "title": "Truncated",
             "type": "boolean"
           },
           "hint": {
@@ -4211,15 +3896,13 @@
               }
             ],
             "default": null,
-            "description": "Co zrobić dalej.",
-            "title": "Hint"
+            "description": "Co zrobić dalej."
           },
           "comparables": {
             "description": "Transakcje porównawcze od najbliższych, najwyżej limit.",
             "items": {
               "$ref": "#/$defs/ComparableItem"
             },
-            "title": "Comparables",
             "type": "array"
           }
         },
@@ -4281,7 +3964,6 @@
           "location",
           "dataset"
         ],
-        "title": "get_government_statisticsArguments",
         "type": "object"
       },
       "name": "get_government_statistics",
@@ -4291,16 +3973,13 @@
             "properties": {
               "series_id": {
                 "description": "Stały identyfikator szeregu, np. completed_total.",
-                "title": "Series Id",
                 "type": "string"
               },
               "label": {
-                "title": "Label",
                 "type": "string"
               },
               "unit": {
                 "description": "mieszkania, m², osoby, %, PLN albo PLN/m².",
-                "title": "Unit",
                 "type": "string"
               },
               "values": {
@@ -4318,7 +3997,6 @@
                     }
                   ]
                 },
-                "title": "Values",
                 "type": "array"
               }
             },
@@ -4334,49 +4012,39 @@
         },
         "properties": {
           "location_slug": {
-            "title": "Location Slug",
             "type": "string"
           },
           "location_name": {
-            "title": "Location Name",
             "type": "string"
           },
           "dataset": {
-            "title": "Dataset",
             "type": "string"
           },
           "title": {
-            "title": "Title",
             "type": "string"
           },
           "source": {
             "description": "Źródło danych: GUS, NBP albo Eurostat.",
-            "title": "Source",
             "type": "string"
           },
           "frequency": {
             "description": "year (lata), quarter (kwartały) albo month (miesiące).",
-            "title": "Frequency",
             "type": "string"
           },
           "total": {
             "description": "Wszystkie okresy, które serwis ma dla tego zestawu.",
-            "title": "Total",
             "type": "integer"
           },
           "returned": {
             "description": "Okresy w wyniku: ostatnie z nich.",
-            "title": "Returned",
             "type": "integer"
           },
           "truncated": {
             "description": "true: są starsze okresy niż pokazane; co dalej, mówi hint.",
-            "title": "Truncated",
             "type": "boolean"
           },
           "available_from": {
             "description": "Najstarszy okres, jaki ma serwis.",
-            "title": "Available From",
             "type": "string"
           },
           "hint": {
@@ -4389,8 +4057,7 @@
               }
             ],
             "default": null,
-            "description": "Co zrobić dalej, gdy wynik jest obcięty.",
-            "title": "Hint"
+            "description": "Co zrobić dalej, gdy wynik jest obcięty."
           },
           "note": {
             "anyOf": [
@@ -4402,8 +4069,7 @@
               }
             ],
             "default": null,
-            "description": "Uwaga do danych, np. ostatni kwartał obejmuje tylko część miesięcy.",
-            "title": "Note"
+            "description": "Uwaga do danych, np. ostatni kwartał obejmuje tylko część miesięcy."
           },
           "stats_url": {
             "anyOf": [
@@ -4415,22 +4081,19 @@
               }
             ],
             "default": null,
-            "description": "Link do sekcji z tymi danymi w serwisie: podaj go użytkownikowi.",
-            "title": "Stats Url"
+            "description": "Link do sekcji z tymi danymi w serwisie: podaj go użytkownikowi."
           },
           "periods": {
             "description": "Okresy od najstarszego: 2025 (rok), 2025-Q3 (kwartał) albo 2025-08 (miesiąc).",
             "items": {
               "type": "string"
             },
-            "title": "Periods",
             "type": "array"
           },
           "series": {
             "items": {
               "$ref": "#/$defs/SeriesItem"
             },
-            "title": "Series",
             "type": "array"
           }
         },
@@ -4452,6 +4115,421 @@
         "type": "object"
       },
       "title": "Statystyki GUS, NBP i Eurostatu"
+    },
+    {
+      "annotations": {
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "description": "Zwraca liczbę obiektów najmu krótkoterminowego (ogłoszeń noclegów jak na Airbnb czy Booking) w Polsce, powiecie, mieście albo dzielnicy: ile ich jest, jak zmienia się ich liczba i gdzie jest ich najwięcej. Dla polska daje ranking powiatów. Najmu długoterminowego nie ma w żadnym narzędziu; ceny mieszkań dają search_offers i get_transaction_statistics.\n\nZwraca count z measured_on, measurements (wszystkie pomiary), change_since_previous, change_since_first; dla powiatu i miasta na prawach powiatu także share_of_poland_pct i position_in_poland; places (ranking powiatów, dzielnic albo miejscowości: count, share_pct, dla powiatów też first_count i change) z total, returned, truncated; hint, note i stats_url (link dla użytkownika).\n\nOgraniczenia: nie ma cen za noc, obłożenia ani przychodów, więc nie wyliczaj z tego opłacalności najmu. Pomiary są mniej więcej co miesiąc od marca 2026 i zależą od sezonu: nie nazywaj zmiany między miesiącami trendem. Dzielnice i mniejsze miejscowości mają jeden pomiar, zwykle starszy niż miasto lub powiat.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "location": {
+            "description": "polska (cały kraj i ranking powiatów), powiat (powiat-tatrzanski, powiat-pucki) albo miasto lub miejscowość (warszawa, zakopane): nazwa małymi literami bez polskich znaków, z myślnikami zamiast spacji. Powiat, którego nazwa się powtarza, ma dopisek, np. powiat-bielski-slaski. Slugi zwraca pole location w places.",
+            "title": "Miejsce",
+            "type": "string"
+          },
+          "district": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Nazwa dzielnicy miasta z location, np. Wola albo Praga-Południe; tylko z miastem. Brak = całe miasto z listą dzielnic (do porównania dzielnic wystarczy jedno takie wywołanie).",
+            "title": "Dzielnica"
+          },
+          "limit": {
+            "default": 20,
+            "description": "Ile pierwszych miejsc rankingu places zwrócić, 1–380, domyślnie 20. 380 = wszystkie powiaty (ok. 55 tys. znaków): tylko gdy użytkownik chce pełnych danych.",
+            "maximum": 380,
+            "minimum": 1,
+            "title": "Liczba miejsc",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "location"
+        ],
+        "type": "object"
+      },
+      "name": "get_short_term_rentals",
+      "outputSchema": {
+        "$defs": {
+          "CountChangeItem": {
+            "properties": {
+              "since": {
+                "description": "Dzień pomiaru, z którym porównano ostatni.",
+                "type": "string"
+              },
+              "difference": {
+                "description": "Różnica liczby obiektów (ujemna = mniej).",
+                "type": "integer"
+              },
+              "percent": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Różnica w procentach."
+              }
+            },
+            "required": [
+              "since",
+              "difference"
+            ],
+            "title": "CountChangeItem",
+            "type": "object"
+          },
+          "RentalMeasurementItem": {
+            "properties": {
+              "measured_on": {
+                "description": "Dzień pomiaru (RRRR-MM-DD).",
+                "type": "string"
+              },
+              "count": {
+                "description": "Liczba obiektów tego dnia.",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "measured_on",
+              "count"
+            ],
+            "title": "RentalMeasurementItem",
+            "type": "object"
+          },
+          "RentalPlaceItem": {
+            "properties": {
+              "rank": {
+                "description": "Miejsce w rankingu; równe liczby mają to samo miejsce.",
+                "type": "integer"
+              },
+              "name": {
+                "description": "Nazwa powiatu, dzielnicy albo miejscowości.",
+                "type": "string"
+              },
+              "location": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Wartość parametru location, która pokaże to miejsce dokładniej. Brak: kilka powiatów ma tę samą nazwę, a slug nie jest znany."
+              },
+              "district": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Wartość parametru district, gdy to dzielnica."
+              },
+              "count": {
+                "description": "Liczba obiektów w dniu places_measured_on.",
+                "type": "integer"
+              },
+              "share_pct": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Udział w sumie wszystkich miejsc tej listy, także niepokazanych (%)."
+              },
+              "first_count": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Liczba obiektów w dniu places_first_measured_on (tylko powiaty)."
+              },
+              "change": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "count minus first_count."
+              },
+              "change_pct": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Ta zmiana w procentach."
+              }
+            },
+            "required": [
+              "rank",
+              "name",
+              "count"
+            ],
+            "title": "RentalPlaceItem",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "name": {
+            "description": "Nazwa miejsca.",
+            "type": "string"
+          },
+          "level": {
+            "description": "country (Polska), powiat (powiat albo miasto na prawach powiatu) albo locality (dzielnica albo mniejsza miejscowość).",
+            "type": "string"
+          },
+          "parent": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Miasto dzielnicy albo powiat miejscowości (tylko locality)."
+          },
+          "count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Liczba obiektów w ostatnim pomiarze (measured_on). Brak: serwis nic tu nie znalazł."
+          },
+          "measured_on": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Dzień ostatniego pomiaru (RRRR-MM-DD)."
+          },
+          "change_since_previous": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/CountChangeItem"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Zmiana od poprzedniego pomiaru; brak przy jednym pomiarze."
+          },
+          "change_since_first": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/CountChangeItem"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Zmiana od pierwszego pomiaru; brak przy jednym pomiarze."
+          },
+          "share_of_poland_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Udział w obiektach całej Polski (%), tylko powiat."
+          },
+          "position_in_poland": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Miejsce wśród powiatów wg liczby obiektów, tylko powiat."
+          },
+          "powiats_ranked": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Liczba powiatów, w których są obiekty (mianownik position_in_poland)."
+          },
+          "measurements": {
+            "description": "Wszystkie pomiary tego miejsca, od najstarszego.",
+            "items": {
+              "$ref": "#/$defs/RentalMeasurementItem"
+            },
+            "type": "array"
+          },
+          "total": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Wszystkie miejsca z obiektami na liście places, przed obcięciem."
+          },
+          "returned": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Pozycje w places: pierwsze z rankingu."
+          },
+          "truncated": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "true: miejsc jest więcej, niż pokazano; co dalej, mówi hint."
+          },
+          "places_measured_on": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Dzień pomiaru w places; dla dzielnic i miejscowości zwykle starszy niż measured_on."
+          },
+          "places_first_measured_on": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Dzień pomiaru first_count (tylko powiaty)."
+          },
+          "places": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/$defs/RentalPlaceItem"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Ranking miejsc składowych od największej liczby obiektów: powiaty Polski, dzielnice miasta albo miejscowości powiatu. Brak: serwis ich nie podaje."
+          },
+          "hint": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Czego brakuje i dlaczego oraz co zrobić, gdy lista jest obcięta."
+          },
+          "note": {
+            "description": "Czego te liczby nie mówią: przekaż to użytkownikowi.",
+            "type": "string"
+          },
+          "stats_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Strona z tymi danymi na deweloperuch.pl: podaj ją jako link."
+          }
+        },
+        "required": [
+          "name",
+          "level",
+          "measurements",
+          "note"
+        ],
+        "title": "ShortTermRentalsResult",
+        "type": "object"
+      },
+      "title": "Najem krótkoterminowy"
     }
   ]
 }
