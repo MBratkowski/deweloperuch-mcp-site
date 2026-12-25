@@ -61,7 +61,9 @@ def ruleset_payload(check_names: Sequence[str]) -> dict:
             {
                 "type": "pull_request",
                 "parameters": {
-                    "required_approving_review_count": 1,
+                    # The only maintainer cannot approve their own pull requests. The merger checks
+                    # the reviewer's approval of the head itself (tools/factory/merge.py).
+                    "required_approving_review_count": 0,
                     "dismiss_stale_reviews_on_push": True,
                     "require_code_owner_review": False,
                     "require_last_push_approval": False,
