@@ -316,7 +316,9 @@ jobs:
       artifact: ${{ steps.upload.outputs.artifact-id }}
     container:
       image: mcr.microsoft.com/playwright:v1.64.0-noble@sha256:06a9939e57531807f8d5fd76ce44b53165ffb7d7501d87ab10e285c20b1e971f
-      options: --ipc=host
+      # The agent's commands run in bubblewrap (CLAUDE_CODE_SUBPROCESS_ENV_SCRUB), which must create
+      # namespaces and pivot_root; Docker's default profiles and capabilities refuse both.
+      options: --ipc=host --cap-add=SYS_ADMIN --security-opt seccomp=unconfined --security-opt apparmor=unconfined
     env:
       # Firefox needs it for the probe CLI; it is also the first fallback if the action fails in the container.
       HOME: /root
@@ -367,6 +369,14 @@ jobs:
       # URL in .git/config, where read-only commands such as `grep -r` could read it.
       - name: Drop the git metadata
         run: rm -rf .git
+      # Claude Code does not start with CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1 without bubblewrap, and the
+      # action installs it only with allowed_non_write_users. The last line fails here, with bwrap's own
+      # message, when the sandbox cannot start.
+      - name: Install the agent's sandbox
+        run: |
+          apt-get update -qq
+          apt-get install -y -qq --no-install-recommends bubblewrap socat
+          bwrap --ro-bind / / --dev /dev --unshare-pid true
       # The action installs Bun with setup-bun, which needs unzip, and this image has none: install the
       # version the pinned action installs from npm (Node.js is in the image) and pass its path.
       - name: Install Bun

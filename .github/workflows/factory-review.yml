@@ -354,6 +354,16 @@ jobs:
           EOF
             echo "FACTORY_REVIEW_PROMPT_END"
           } >> "$GITHUB_OUTPUT"
+      # Claude Code does not start with CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1 without bubblewrap, and the
+      # action installs it only with allowed_non_write_users. The last line fails here, with bwrap's own
+      # message, when the sandbox cannot start.
+      - name: Install the agent's sandbox
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends bubblewrap socat
+          # Ubuntu 24.04 refuses unprivileged user namespaces through AppArmor.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          bwrap --ro-bind / / --dev /dev --unshare-pid true
       # The agent reads the prepared change and the evidence and judges them; it runs nothing at all.
       - name: Reviewer agent
         id: claude
