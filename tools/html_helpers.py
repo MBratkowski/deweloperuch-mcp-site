@@ -87,14 +87,16 @@ def landing_command(command: str, event: str, *, hero: bool = False) -> str:
     )
 
 
-def term(command: str, label: str = "Terminal", prompt: bool = True, event: str = "") -> str:
-    """A terminal block with a copy button (js/site.js wires every button.copy)."""
+def term(command: str, label: str = "Terminal", prompt: bool = True, event: str = "", scrolls: bool = False) -> str:
+    """A terminal block with a copy button (js/site.js wires every button.copy). ``scrolls`` marks
+    a text taller than the block: WebKit reaches a scrolling box from the keyboard only with a tabindex."""
     sign = '<span class="prompt-sign" aria-hidden="true">$</span> ' if prompt else ""
     tag = "code" if "\n" not in command else "pre"
+    region = f' tabindex="0" role="region" aria-label="{e(label)}"' if scrolls else ""
     return (
         f'<div class="term"><div class="term-bar"><span aria-hidden="true"></span><span aria-hidden="true"></span>'
         f'<span aria-hidden="true"></span><em>{e(label)}</em></div>'
-        f'<div class="cmd"><{tag}>{sign}{command_text(command)}</{tag}>'
+        f'<div class="cmd"><{tag}{region}>{sign}{command_text(command)}</{tag}>'
         f'{copy_button(command, event)}</div></div>'
     )
 
