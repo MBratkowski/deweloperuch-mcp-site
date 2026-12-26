@@ -175,7 +175,7 @@ def agent_block() -> str:
 <h3>Niech AI zainstaluje to za Ciebie.</h3>
 <p>Masz agenta AI z dostępem do terminala, np. Claude Code? Skopiuj prompt i wklej go agentowi: sprawdzi system, doinstaluje uv i doda serwer do Twojej aplikacji, pytając o zgodę przed zmianą konfiguracji.</p>
 </div>
-{term(config.agent_prompt(), label="Prompt dla agenta AI", prompt=False, event="copy-agent-prompt")}
+{term(config.agent_prompt(), label="Prompt dla agenta AI", prompt=False, event="copy-agent-prompt", scrolls=True)}
 </div>
 """
 
@@ -266,7 +266,7 @@ def render_docs(
         pypi=e(config.SITE.pypi_url),
         run_server=e(config.COMMANDS.run_server),
         installation_steps=steps(release),
-        agent_section=content.AGENT_SECTION.replace('{term}', term(config.agent_prompt(), label='Prompt dla agenta AI', prompt=False, event='docs-copy-agent-prompt')),
+        agent_section=content.AGENT_SECTION.replace('{term}', term(config.agent_prompt(), label='Prompt dla agenta AI', prompt=False, event='docs-copy-agent-prompt', scrolls=True)),
         tool_count=tools_phrase(len(release.tools)),
         install_uv=term(config.COMMANDS.install_uv),
         install_uv_windows=term(config.COMMANDS.install_uv_windows, label='PowerShell', prompt=False),

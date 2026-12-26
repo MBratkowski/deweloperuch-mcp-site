@@ -74,8 +74,11 @@ a:hover { color: var(--accent-text); }
 .term-bar em, .term-title { flex: 1; text-align: center; font-style: normal; font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
 .term .cmd { display: flex; align-items: flex-start; gap: 10px; padding: 8px 8px 8px 14px; font-family: var(--font-mono); font-size: 13px; line-height: 1.7; }
 .term .cmd > code, .term .cmd > pre { flex: 1; min-width: 0; margin: 0; padding: 10px 0; color: var(--text); font: inherit; background: none; }
-.term .cmd > code { overflow-x: auto; white-space: nowrap; }
+/* Commands wrap between words, so a one-line block never scrolls. */
+.term .cmd > code { white-space: pre-wrap; overflow-wrap: break-word; }
 .term .cmd > pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 360px; overflow-y: auto; }
+/* .term clips its overflow: draw the focus ring inside the block. */
+.term .cmd > pre:focus-visible { outline-offset: -2px; }
 /* Browsers may break "--" between its hyphens; an option never wraps inside itself. */
 .cmd-option { white-space: nowrap; }
 .prompt-sign { color: var(--accent); }
@@ -164,10 +167,9 @@ details[open] summary > span[aria-hidden] { transform: rotate(45deg); }
 @media (max-width: 720px) {
   .agent-card { padding: 20px; }
   .agent-card .agent-copy h2 { font-size: 28px; }
-  /* Phones give a command the full width and wrap it between words; Kopiuj moves under it. */
+  /* Phones give a command the full width; Kopiuj moves under it. */
   .term .cmd { flex-wrap: wrap; }
   .term .cmd > code, .term .cmd > pre { flex-basis: 100%; }
-  .term .cmd > code { white-space: pre-wrap; overflow-wrap: break-word; }
   .term .cmd > .copy { margin-left: auto; }
 }
 

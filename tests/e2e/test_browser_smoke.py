@@ -191,3 +191,36 @@ def test_mobile_navigation_remains_available_without_javascript(new_context, pag
         expect(link).to_be_visible()
     assert page.evaluate("document.documentElement.scrollWidth") <= 320
     assert page.evaluate(WIDE_ELEMENTS, 320) == []
+
+
+# Command blocks that scroll in either direction, as "<width>: <first words>".
+SCROLLING_BLOCKS = """() => [...document.querySelectorAll('.term .cmd > code, .term .cmd > pre')]
+  .filter((el) => el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1)
+  .map((el) => `${el.tagName}: ${el.textContent.trim().slice(0, 40)}`)"""
+
+
+@pytest.mark.parametrize("width", [375, 721, 768, 1024, 1440])
+@pytest.mark.parametrize("path", ["", "docs/"], ids=["landing", "docs"])
+def test_only_the_agent_prompt_scrolls_among_command_blocks(page: Page, site_url: str, path: str, width: int) -> None:
+    page.set_viewport_size({"width": width, "height": 900})
+    page.goto(f"{site_url}/{path}")
+    page.evaluate("document.fonts.ready")
+    blocks = page.evaluate(SCROLLING_BLOCKS)
+    assert len(blocks) == 1 and blocks[0].startswith("PRE: "), blocks
+
+
+@pytest.mark.parametrize("path", ["", "docs/"], ids=["landing", "docs"])
+def test_the_agent_prompt_scrolls_from_the_keyboard(page: Page, site_url: str, browser_name: str, path: str) -> None:
+    page.goto(f"{site_url}/{path}")
+    prompt = page.locator(".agent-card .term .cmd > pre")
+    # The copy button follows the prompt, so one step back must land on the prompt itself.
+    page.locator(".agent-card .term .copy").focus()
+    page.keyboard.press("Alt+Shift+Tab" if browser_name == "webkit" and sys.platform == "darwin" else "Shift+Tab")
+    expect(prompt).to_be_focused()
+    # Not ArrowDown: Playwright's WebKit ignores it in any scrolling box, even on a bare page.
+    page.keyboard.press("PageDown")
+    page.wait_for_function("() => document.activeElement.scrollTop > 0")
+    # .term clips its overflow, so the ring has to be drawn inside the block.
+    style = prompt.evaluate("el => { const s = getComputedStyle(el); return [s.outlineStyle, parseFloat(s.outlineOffset)]; }")
+    assert style[0] == "solid" and style[1] < 0
+    expect(page.get_by_role("region", name="Prompt dla agenta AI")).to_have_count(1)
