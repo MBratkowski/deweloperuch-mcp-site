@@ -28,7 +28,8 @@ from tools.factory.github import GitHubError
 from tools.factory.issues import SENTINEL
 from tools.factory.merge import CONDITIONS, PullFacts, act, evaluate, gather, render_shadow
 
-CONFIG = load_config()
+# The spec's limit: these scenarios need fixer slots, whatever the live configuration allows.
+CONFIG = replace(load_config(), limits=replace(load_config().limits, fixes_in_progress=2))
 LIMITS = CONFIG.limits
 REPO = CONFIG.site.repo
 API = f"/repos/{REPO}"

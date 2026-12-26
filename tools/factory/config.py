@@ -119,10 +119,15 @@ def _strings(section: dict[str, Any], name: str, path: str) -> tuple[str, ...]:
     return tuple(value)
 
 
-def _number(section: dict[str, Any], name: str, path: str, *, positive: bool = True) -> Any:
+# 0 fixes in progress: QA files issues and hands none to the fixer by itself.
+ZERO_ALLOWED = frozenset({"fixes_in_progress"})
+
+
+def _number(section: dict[str, Any], name: str, path: str) -> Any:
     value = _get(section, name, path)
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or (positive and value <= 0):
-        raise ConfigError(f"{path}.{name} must be a positive number")
+    zero_ok = name in ZERO_ALLOWED
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or value < 0 or (value == 0 and not zero_ok):
+        raise ConfigError(f"{path}.{name} must be a positive number{' or 0' if zero_ok else ''}")
     return value
 
 

@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import json
 import subprocess
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -29,7 +29,8 @@ from tools.factory.fix_publish import head_in, publish_fix
 from tools.factory.merge import PullFacts, evaluate
 from tools.factory.verify import Outcome
 
-CONFIG = load_config()
+# The spec's limit: these scenarios need fixer slots, whatever the live configuration allows.
+CONFIG = replace(load_config(), limits=replace(load_config().limits, fixes_in_progress=2))
 REPO = CONFIG.site.repo
 API = f"/repos/{REPO}"
 OWNER = "MBratkowski"

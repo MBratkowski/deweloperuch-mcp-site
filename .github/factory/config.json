@@ -2,7 +2,7 @@
   "limits": {
     "issues_per_run": 3,
     "suggestions_per_run": 1,
-    "fixes_in_progress": 2,
+    "fixes_in_progress": 0,
     "attempts_per_issue": 2,
     "merges_per_day": 5,
     "max_changed_lines": 300,
