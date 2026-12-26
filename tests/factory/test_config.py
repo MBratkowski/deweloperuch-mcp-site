@@ -16,7 +16,7 @@ from tools.factory.config import (
 
 def test_config_matches_the_spec() -> None:
     config = load_config()
-    assert config.limits == Limits(3, 1, 2, 2, 5, 300, 2)
+    assert config.limits == Limits(3, 1, 0, 2, 5, 300, 2)
     assert config.matrix.engines == ("chromium", "firefox", "webkit")
     assert config.matrix.widths == (
         320, 375, 390, 414, 719, 721, 759, 761, 768, 1024, 1280, 1440, 1920,
@@ -43,6 +43,22 @@ def test_config_matches_the_spec() -> None:
     assert config.site.pages == {"landing": "", "docs": "docs/"}
     assert config.site.repo == "MBratkowski/deweloperuch-mcp-site"
     assert "MBratkowski" in config.trusted_logins
+
+
+@pytest.mark.parametrize(("name", "value", "accepted"), [
+    ("fixes_in_progress", 0, True), ("fixes_in_progress", -1, False), ("fixes_in_progress", False, False),
+    ("issues_per_run", 0, False),
+])
+def test_only_the_fix_limit_may_be_zero(tmp_path: Path, name: str, value: object, accepted: bool) -> None:
+    raw = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+    raw["limits"][name] = value
+    path = tmp_path / "config.json"
+    path.write_text(json.dumps(raw), encoding="utf-8")
+    if accepted:
+        assert load_config(path).limits.fixes_in_progress == 0
+    else:
+        with pytest.raises(ConfigError, match=f"limits.{name} must be a positive number"):
+            load_config(path)
 
 
 def test_fence_lists() -> None:

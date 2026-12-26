@@ -2,6 +2,7 @@
 
 import base64
 import json
+from dataclasses import replace
 
 import pytest
 
@@ -15,7 +16,7 @@ from tools.factory.issues import SENTINEL
 from .fakes import FakeGitHub
 
 TRUSTED = frozenset({"MBratkowski", "deweloperuch-factory[bot]"})
-LIMITS = load_config().limits
+LIMITS = replace(load_config().limits, fixes_in_progress=2)
 REPO = load_config().site.repo
 API = f"/repos/{REPO}"
 
@@ -74,6 +75,11 @@ def test_promote_respects_wip() -> None:
         issue(3, "factory:found", "S3"),
     ]
     assert promote(issues, LIMITS, False) == [2]
+
+
+def test_a_zero_limit_hands_nothing_to_the_fixer() -> None:
+    limits = replace(LIMITS, fixes_in_progress=0)
+    assert promote([issue(1, "factory:found", "S1"), issue(2, "factory:found", "factory:flaky")], limits, True) == []
 
 
 def test_promote_never_negative_when_over_limit() -> None:
