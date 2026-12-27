@@ -979,10 +979,11 @@
 @keyframes beacon { 0%, 55%, 100% { opacity: 1; } 75% { opacity: 0.12; } }
 
 /* Demo animation states (js/site.js); without JS the HTML shows the final state. */
-#demo [data-step] { transition: opacity 0.35s ease, transform 0.35s ease; }
+/* A step waits hidden, not faded: text at partial opacity never meets AA contrast. The conversation
+   stays complete (and its links and scroll region focusable) until the playback starts. */
+#demo [data-step] { transition: transform 0.35s ease; }
 #demo[data-demo="final"] [data-step] { transition: none; }
-#demo[data-demo="ready"] [data-step],
-#demo[data-demo="playing"] [data-step]:not([data-shown]) { opacity: 0; transform: translateY(4px); }
+#demo[data-demo="playing"] [data-step]:not([data-shown]) { visibility: hidden; transform: translateY(4px); }
 #demo[data-demo="playing"] [data-demo-role="chip-dot"].is-busy { animation: pulse 0.9s ease-in-out infinite; }
 #demo[data-demo="playing"] [data-demo-role="composer"].is-typing { color: var(--text); }
 #demo[data-demo="playing"] [data-demo-role="composer"].is-typing::after { content: "▍"; color: var(--accent); animation: caret 1s steps(1) infinite; }
