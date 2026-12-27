@@ -454,18 +454,27 @@ def _remove_label(gh: Any, api: str, number: int, label: str) -> None:
 
 
 def hand_over(gh: Any, api: str, route: Route, headline: str, reasons: Sequence[str]) -> None:
-    """The factory stops: the issue gets factory:needs-human, the pull request goes back to draft,
-    and both say why. No agent text reaches either comment unchecked."""
+    """The factory stops: the issue and the pull request get factory:needs-human, the pull request goes
+    back to draft where GitHub lets this token do it, and both say why. No agent text reaches either
+    comment unchecked."""
     assert route.pr is not None and route.issue is not None
     gh.request("POST", f"{api}/issues/{route.issue}/labels", {"labels": [NEEDS_HUMAN]})
     for label in (READY, FIXING):
         _remove_label(gh, api, route.issue, label)
     pull = gh.request("GET", f"{api}/pulls/{route.pr}") or {}
+    # The label alone stops the reviewer and the merger. GitHub refuses the draft to the job's
+    # GITHUB_TOKEN ("Resource not accessible by integration"), and both comments must still be posted.
+    gh.request("POST", f"{api}/issues/{route.pr}/labels", {"labels": [NEEDS_HUMAN]})
+    state = "is a draft again"
     if pull.get("node_id") and not pull.get("draft"):
-        gh.graphql(CONVERT_TO_DRAFT, {"id": pull["node_id"]})
+        try:
+            gh.graphql(CONVERT_TO_DRAFT, {"id": pull["node_id"]})
+        except GitHubError as error:
+            print(f"#{route.pr} stays open, not a draft: {_line(str(error), 200)}")
+            state = f"stays open with `{NEEDS_HUMAN}`"
     why = _bullets(list(reasons)) if reasons else "- no reason recorded"
-    _comment(gh, api, route.pr, f"{headline}\n\nThis pull request is a draft again and #{route.issue} needs a person.\n\n{why}")
-    _comment(gh, api, route.issue, f"{headline}\n\nPull request #{route.pr} is a draft again; a person decides.\n\n{why}")
+    _comment(gh, api, route.pr, f"{headline}\n\nThis pull request {state} and #{route.issue} needs a person.\n\n{why}")
+    _comment(gh, api, route.issue, f"{headline}\n\nPull request #{route.pr} {state}; a person decides.\n\n{why}")
     print(f"#{route.issue}: handed to a person ({_line(headline, 120)})")
 
 

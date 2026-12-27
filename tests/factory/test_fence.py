@@ -8,6 +8,7 @@ import pytest
 
 from tools.factory.config import load_config
 from tools.factory.fence import (
+    DERIVED_IMAGES,
     check_fence,
     js_polish_strings,
     main,
@@ -190,6 +191,28 @@ def test_changed_baseline_png_is_ok(tmp_path: Path) -> None:
         tmp_path, {"tests/visual/baselines/a.png": b"\x89PNG\0old"}, {"tests/visual/baselines/a.png": b"\x89PNG\0new"}
     )
     assert report.ok and not report.needs_human
+
+
+def test_derived_images_are_the_outputs_of_the_image_renderer() -> None:
+    from tools.render_images import OUTPUTS
+
+    assert set(DERIVED_IMAGES) == set(OUTPUTS)
+
+
+@pytest.mark.parametrize("name", DERIVED_IMAGES)
+def test_changed_derived_image_is_allowed_but_needs_a_human(tmp_path: Path, name: str) -> None:
+    # Any stylesheet change makes assets/images.json stale, and regenerating it rewrites these too.
+    base = {"css/a.css": "a\n", "assets/images.json": "{}\n", name: b"\x89PNG\0old"}
+    head = {"css/a.css": "b\n", "assets/images.json": '{"schema": 1}\n', name: b"\x89PNG\0new"}
+    report = check(tmp_path, base, head)
+    assert report.ok and report.review == [f"derived image changed: {name}"]
+
+
+def test_removed_or_moved_derived_image_is_outside_the_fence(tmp_path: Path) -> None:
+    image = {"assets/og.png": b"\x89PNG\0" + b"pixels" * 50}
+    assert hard(check(tmp_path / "removed", image, {"assets/og.png": None}), "derived image removed or moved")
+    moved = run(tmp_path / "moved", image, {}, rename=("assets/og.png", "tests/visual/baselines/og.png"))
+    assert hard(check_fence(*moved, CONFIG.fence, CONFIG.limits), "derived image removed or moved")
 
 
 @pytest.mark.parametrize(

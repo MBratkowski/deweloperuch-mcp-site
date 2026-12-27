@@ -19,6 +19,7 @@ import pytest
 
 from tests.factory.fakes import FakeGitHub
 from tools.factory import fix_publish, review, review_evidence
+from tools.factory.github import GitHubError
 from tools.factory.config import load_config
 from tools.factory.fence import FenceReport
 from tools.factory.fix import FixError
@@ -477,6 +478,17 @@ def test_act_hands_the_issue_to_a_person_after_the_last_attempt() -> None:
     (summary,) = comments_on(gh, 12)
     assert "draft" in summary and "#7" in summary and "Tests" in summary
     assert comments_on(gh, 7) and dispatches(gh, "factory-fix.yml") == []
+    assert labels_added(gh, 12) == ["factory:needs-human"]
+
+
+def test_hand_over_goes_on_when_github_refuses_the_draft() -> None:
+    gh = github()
+    gh.responses[("POST", "/graphql")] = GitHubError(200, "Resource not accessible by integration")
+    assert review.act(gh, routed("needs-human", attempt=2, failed_jobs=("Tests",)), CONFIG) == "needs-human"
+    assert labels_added(gh, 7) == labels_added(gh, 12) == ["factory:needs-human"]
+    for number in (7, 12):
+        (comment,) = comments_on(gh, number)
+        assert "stays open with `factory:needs-human`" in comment and "a draft again" not in comment
 
 
 def test_act_hands_a_failed_revert_to_a_person() -> None:
