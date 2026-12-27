@@ -1,0 +1,22 @@
+name: render-pr70
+on: {push: {branches: [tmp/render-pr70]}}
+permissions: {contents: write}
+defaults: {run: {shell: bash}}
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    container:
+      image: mcr.microsoft.com/playwright:v1.64.0-noble@sha256:06a9939e57531807f8d5fd76ce44b53165ffb7d7501d87ab10e285c20b1e971f
+      options: --ipc=host
+    env: {HOME: /root}
+    steps:
+      - uses: actions/checkout@v7
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+        with: {enable-cache: false}
+      - run: uv sync --locked --python 3.12
+      - run: uv run python -m tools.render_images && uv run python -m tools.render_images --check && git status --short
+      - run: |
+          git -c user.name=render -c user.email=render@users.noreply.github.com commit -am "Temporary: rendered images"
+          git push origin HEAD:refs/heads/tmp/render-result
