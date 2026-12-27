@@ -1,0 +1,75 @@
+name: sandbox-trial
+'on':
+  push:
+    branches:
+    - tmp/sandbox-trial
+permissions: {}
+defaults:
+  run:
+    shell: bash
+jobs:
+  trial:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    container:
+      image: mcr.microsoft.com/playwright:v1.64.0-noble@sha256:06a9939e57531807f8d5fd76ce44b53165ffb7d7501d87ab10e285c20b1e971f
+      options: --ipc=host --cap-add=SYS_ADMIN --security-opt seccomp=unconfined --security-opt apparmor=unconfined --security-opt systempaths=unconfined
+    env:
+      HOME: /root
+      VISUAL_RENDERER: playwright-1.64.0-noble-amd64
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        ref: ${{ github.sha }}
+        fetch-depth: 0
+        persist-credentials: false
+    - name: Configure git for the container
+      run: '# The checkout belongs to the runner''s user, not to root in the container.
+
+        git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+        # No hook the agent''s code leaves behind runs on a later git command.
+
+        git config --global core.hooksPath /dev/null
+
+        '
+    - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7
+      with:
+        enable-cache: false
+    - run: uv sync --locked --python 3.12
+    - name: Put the project's Python first on PATH
+      run: echo "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"
+    - name: Install the agent's sandbox
+      run: 'apt-get update -qq
+
+        apt-get install -y -qq --no-install-recommends bubblewrap socat
+
+        # The checkout belongs to the runner''s user, and bwrap''s user namespace maps only root: it
+
+        # could not create its placeholders in the workspace, and every command of the agent failed.
+
+        chown -R root:root "$GITHUB_WORKSPACE"
+
+        check="$GITHUB_WORKSPACE/.sandbox-check"
+
+        bwrap --unshare-user --unshare-pid --ro-bind / / --dev /dev --proc /proc --bind "$GITHUB_WORKSPACE" "$GITHUB_WORKSPACE" --ro-bind /dev/null "$check" true
+
+        rm "$check"
+
+        '
+    - name: Run the commands of the fixer in its sandbox
+      run: 'npm install --global --silent @anthropic-ai/claude-code@2.1.289
+
+        git config --global user.email trial@example.com; git config --global user.name trial
+
+        echo note > .trial/note.txt
+
+        python3 .trial/api.py & sleep 2
+
+        export CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1 ANTHROPIC_BASE_URL=http://127.0.0.1:8099 ANTHROPIC_API_KEY=mock CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1
+
+        claude -p go --model claude-sonnet-5-5 --settings ''{"permissions":{"blockReadsOutsideWorkingDirectories":true}}'' --allowedTools "Read(./**),Glob,Grep,Edit(./**),Bash(uv run pytest:*),Bash(python3 -m tools.build_docs:*),Bash(python3 -m tools.package_site:*),Bash(uv run python -m tools.render_images:*),Bash(uv run python -m tools.factory.probe:*),Bash(git status:*),Bash(git diff:*),Bash(git add:*),Bash(git commit:*),Bash(git log:*),Bash(git show:*)" --disallowedTools "WebFetch,WebSearch,Read(//proc/**),Read(//sys/**),Read(//etc/**),Read(//root/**),Read(//home/**),Read(//github/**),Read(//tmp/**),Read(~/**),Read(./.git/**),Bash(ps:*),Bash(env:*),Bash(printenv:*),Bash(set:*),Bash(declare:*),Bash(export:*),Bash(compgen:*),Edit(./.git/**),Edit(./.github/**),Edit(./tools/factory/**),Edit(./CLAUDE.md),Edit(./data/**),Bash(git push:*),Bash(gh:*),Bash(curl:*)" < /dev/null
+
+        '
