@@ -8,7 +8,7 @@ Two kinds of reasons (Ruling R37, an allow-list for tests/):
 - hard reasons (`ok` is False): forbidden or unexpected paths, test infrastructure, weakened
   tests, size and the copy guard;
 - review reasons (`review`, `needs_human`): existing files under tests/ may only gain lines;
-  any removed or changed line asks for a human.
+  any removed or changed line asks for a human, and so does a changed derived image.
 
 Honest scope: the static checks catch careless weakening of tests. Deliberate tampering
 (code that runs at import or definition time, patching of pytest or of the test helpers) is
@@ -39,6 +39,9 @@ from tools.factory.config import ConfigError, Fence, Limits, load_config
 POLISH_LETTERS = "ąćęłńóśźżĄĆĘŁŃÓŚŹŻ"
 COMPARISON = "tests/visual/comparison.py"
 PAGES = ("index.html", "docs/index.html")
+# What tools.render_images writes. Its manifest hashes the stylesheets and scripts, so most fixes have
+# to regenerate these; no check can tell a rendering from another picture, so a person looks at it.
+DERIVED_IMAGES = ("favicon.png", "apple-touch-icon.png", "assets/og.png")
 TEXT_ATTRIBUTES = ("alt", "aria-label", "title", "placeholder", "value")
 INLINE_TAGS = frozenset(
     "a abbr b bdi bdo cite code data dfn del em i ins kbd mark q s small span strong sub sup "
@@ -828,6 +831,8 @@ def _structure(change: Change) -> list[str]:
         reasons.append(f"symlink or submodule: {change.path}")
     if change.binary and not change.path.endswith(".png"):
         reasons.append(f"binary file: {change.path}")
+    if any(p in DERIVED_IMAGES for p in paths) and change.status != "M":
+        reasons.append(f"derived image removed or moved: {change.old_path or change.path}")
     if change.status == "R" and any(_is_test_module(p) for p in paths):
         reasons.append(f"test file renamed: {change.old_path}")
     if change.status in "ACR" and change.path.startswith("tests/") and not _new_test_path(change.path):
@@ -836,8 +841,10 @@ def _structure(change: Change) -> list[str]:
 
 
 def _review(change: Change) -> list[str]:
-    """Soft reasons: an existing file under tests/ lost or changed lines."""
+    """Soft reasons: a derived image changed, or an existing file under tests/ lost or changed lines."""
     source = change.old_path or change.path
+    if source in DERIVED_IMAGES:
+        return [f"derived image changed: {source}"]
     if not source.startswith("tests/"):
         return []
     if change.status in "DR" or (change.status == "M" and not change.binary and change.deleted):

@@ -225,7 +225,7 @@ Two attempts per issue. The second starts from the reviewer's comments or the fa
 
 Checked by the reviewer and enforced again by the merger. A change outside it sends the issue to `factory:needs-human`.
 
-**Allowed:** `css/`, `js/`, `tools/templates/`, the renderers (`tools/html_helpers.py`, `tools/page_fragments.py`, `tools/docs_renderer.py`, `tools/docs_content.py`, `tools/page_config.py`, `tools/build_docs.py`); `index.html`, `docs/index.html` and `assets/images.json` only as written by the build (the `generated` job proves it); new or extended tests under `tests/`; files under `tests/visual/baselines/` with a stated reason.
+**Allowed:** `css/`, `js/`, `tools/templates/`, the renderers (`tools/html_helpers.py`, `tools/page_fragments.py`, `tools/docs_renderer.py`, `tools/docs_content.py`, `tools/page_config.py`, `tools/build_docs.py`); `index.html`, `docs/index.html` and `assets/images.json` only as written by the build (the `generated` job proves it); `favicon.png`, `apple-touch-icon.png` and `assets/og.png` as rendered by `tools.render_images`, which every change of a stylesheet or a script requires (a changed one needs a person); new or extended tests under `tests/`; files under `tests/visual/baselines/` with a stated reason.
 
 **Forbidden:** `.github/`, `CLAUDE.md`, `data/`, `tools/capture_demo.py`, `tools/sync_server.py`, `tools/check_facts.py`, `tools/factory/`, `pyproject.toml`, `uv.lock`, `lighthouserc.json`, `lychee.toml`, `docs/superpowers/`, `assets/fonts/`, `assets/icon/`. Removing a test or an assertion, raising a timeout or a tolerance, adding `skip` or `xfail`, or loosening `tests/visual/comparison.py`.
 

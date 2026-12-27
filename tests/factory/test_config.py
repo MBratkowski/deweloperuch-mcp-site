@@ -67,7 +67,8 @@ def test_fence_lists() -> None:
         "css/**", "js/**", "tools/templates/**", "tools/html_helpers.py",
         "tools/page_fragments.py", "tools/docs_renderer.py", "tools/docs_content.py",
         "tools/page_config.py", "tools/build_docs.py", "tests/**", "index.html",
-        "docs/index.html", "assets/images.json",
+        "docs/index.html", "assets/images.json", "favicon.png", "apple-touch-icon.png",
+        "assets/og.png",
     )
     assert fence.forbidden == (
         ".github/**", "CLAUDE.md", "data/**", "tools/capture_demo.py",
