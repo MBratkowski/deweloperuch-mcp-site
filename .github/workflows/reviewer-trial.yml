@@ -1,0 +1,97 @@
+name: reviewer-trial
+'on':
+  push:
+    branches:
+    - tmp/reviewer-trial
+permissions:
+  contents: read
+env:
+  GIT_CONFIG_COUNT: '1'
+  GIT_CONFIG_KEY_0: core.hooksPath
+  GIT_CONFIG_VALUE_0: /dev/null
+defaults:
+  run:
+    shell: bash
+jobs:
+  trial:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    container:
+      image: mcr.microsoft.com/playwright:v1.64.0-noble@sha256:06a9939e57531807f8d5fd76ce44b53165ffb7d7501d87ab10e285c20b1e971f
+      options: --ipc=host --cap-add=SYS_ADMIN --security-opt seccomp=unconfined --security-opt apparmor=unconfined --security-opt systempaths=unconfined
+    env:
+      HOME: /root
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        ref: ${{ github.sha }}
+        fetch-depth: 0
+        persist-credentials: false
+    - name: Fetch the pull request's head to read it
+      env:
+        PR: '70'
+        HEAD_SHA: 5bfaa5727e53314e8ed9dc8bffa09a2907d317fb
+      run: '# The checkout belongs to the runner''s user, not to root in the container.
+
+        git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+        [[ $PR =~ ^[1-9][0-9]*$ ]] || { echo "::error::not a pull request number: $PR"; exit 1; }
+
+        [[ $HEAD_SHA =~ ^[0-9a-f]{40}$ ]] || { echo "::error::not a commit SHA: $HEAD_SHA"; exit 1; }
+
+        git fetch --no-tags origin "+refs/pull/$PR/head:refs/factory/pr-head"
+
+        [ "$(git rev-parse refs/factory/pr-head)" = "$HEAD_SHA" ] || { echo "::error::#$PR moved since Check ran; a later event reviews the new head"; exit 1; }
+
+        '
+    - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7
+      with:
+        enable-cache: false
+    - run: uv sync --locked --python 3.12
+    - run: mkdir -p factory-in/route && cp .trial/route.json factory-in/route/route.json && echo ctx > factory-in/route/context.md
+    - name: Write the change for the reviewer
+      run: uv run python -m tools.factory.review prepare --route factory-in/route/route.json --out factory-in/review --visual factory-in/visual-results
+    - name: Drop the git metadata
+      run: rm -rf .git
+    - name: Install the agent's sandbox
+      run: 'apt-get update -qq
+
+        apt-get install -y -qq --no-install-recommends bubblewrap socat
+
+        # The checkout belongs to the runner''s user, and bwrap''s user namespace maps only root: it
+
+        # could not create its placeholders in the workspace, and every command of the agent failed.
+
+        chown -R root:root "$GITHUB_WORKSPACE"
+
+        check="$GITHUB_WORKSPACE/.sandbox-check"
+
+        bwrap --unshare-user --unshare-pid --ro-bind / / --dev /dev --proc /proc --bind "$GITHUB_WORKSPACE" "$GITHUB_WORKSPACE" --ro-bind /dev/null "$check" true
+
+        rm "$check"
+
+        '
+    - name: Install Bun
+      id: bun
+      run: 'npm install --global bun@1.3.14
+
+        echo "path=$(command -v bun)" >> "$GITHUB_OUTPUT"
+
+        '
+    - run: echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+    - name: Agent against a mock
+      run: 'mkdir /cc && npm install --prefix /cc @anthropic-ai/claude-code@2.1.289
+
+        python3 .trial/api.py .trial/cmds.json 8099 > /trial.out & sleep 2
+
+        /cc/node_modules/.bin/claude -p hi --model claude-opus-5-5 --settings ''{"permissions":{"blockReadsOutsideWorkingDirectories":true}}'' --allowedTools "Read(./**),Glob,Grep" --disallowedTools "Bash,Edit,Write,WebFetch,WebSearch,Read(//proc/**),Read(//sys/**),Read(//etc/**),Read(//root/**),Read(//home/**),Read(//github/**),Read(//tmp/**),Read(~/**),Read(./.git/**),Bash(git:*),Bash(ps:*),Bash(env:*),Bash(printenv:*),Bash(set:*),Bash(declare:*),Bash(export:*),Bash(compgen:*)" < /dev/null
+
+        cat /trial.out
+
+        test "$(grep -c ''] OK '' /trial.out)" = 5
+
+        test "$(grep -c ''] ERROR '' /trial.out)" = 2'
+      env:
+        CLAUDE_CODE_SUBPROCESS_ENV_SCRUB: '1'
+        ANTHROPIC_BASE_URL: http://127.0.0.1:8099
+        ANTHROPIC_API_KEY: x

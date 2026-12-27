@@ -1,0 +1,1 @@
+{"action": "review", "pr": 70, "issue": 66, "base": "7fcef3905ea56ecc0fa8d8b88077bf40d519d33a", "head": "5bfaa5727e53314e8ed9dc8bffa09a2907d317fb", "attempt": 2, "revert": false, "reason": "trial", "merged": null, "flaky": false, "check_run": 1, "failed_jobs": [], "pr_title": "", "pr_body": "", "issue_title": "", "issue_body": ""}
