@@ -317,8 +317,9 @@ jobs:
     container:
       image: mcr.microsoft.com/playwright:v1.64.0-noble@sha256:06a9939e57531807f8d5fd76ce44b53165ffb7d7501d87ab10e285c20b1e971f
       # The agent's commands run in bubblewrap (CLAUDE_CODE_SUBPROCESS_ENV_SCRUB), which must create
-      # namespaces and pivot_root; Docker's default profiles and capabilities refuse both.
-      options: --ipc=host --cap-add=SYS_ADMIN --security-opt seccomp=unconfined --security-opt apparmor=unconfined
+      # namespaces, pivot_root and mount a /proc of its own; Docker's default profiles, capabilities
+      # and masked /proc paths refuse them.
+      options: --ipc=host --cap-add=SYS_ADMIN --security-opt seccomp=unconfined --security-opt apparmor=unconfined --security-opt systempaths=unconfined
     env:
       # Firefox needs it for the probe CLI; it is also the first fallback if the action fails in the container.
       HOME: /root
@@ -380,7 +381,7 @@ jobs:
           # could not create its placeholders in the workspace, and every command of the agent failed.
           chown -R root:root "$GITHUB_WORKSPACE"
           check="$GITHUB_WORKSPACE/.sandbox-check"
-          bwrap --unshare-user --unshare-pid --ro-bind / / --dev /dev --bind "$GITHUB_WORKSPACE" "$GITHUB_WORKSPACE" --ro-bind /dev/null "$check" true
+          bwrap --unshare-user --unshare-pid --ro-bind / / --dev /dev --proc /proc --bind "$GITHUB_WORKSPACE" "$GITHUB_WORKSPACE" --ro-bind /dev/null "$check" true
           rm "$check"
       # The action installs Bun with setup-bun, which needs unzip, and this image has none: install the
       # version the pinned action installs from npm (Node.js is in the image) and pass its path.
