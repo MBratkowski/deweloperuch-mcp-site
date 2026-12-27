@@ -381,15 +381,22 @@ def test_agent_jobs_install_and_try_the_sandbox_first() -> None:
         sandbox = [s["run"] for s in before if s.get("name") == "Install the agent's sandbox"]
         assert len(sandbox) == 1, f"{where} does not install the agent's sandbox"
         assert "bubblewrap" in sandbox[0] and "\nbwrap " in sandbox[0], f"{where} does not try bubblewrap"
-        if "container" in job:
-            assert job["container"]["options"] == SANDBOX_OPTIONS, f"{where}: bubblewrap cannot start in this container"
-            # bubblewrap creates placeholders in the workspace, inside a user namespace that maps only root.
-            chown = sandbox[0].find('chown -R root:root "$GITHUB_WORKSPACE"')
-            assert -1 < chown < sandbox[0].find("bwrap --unshare-user"), f"{where}: the agent's commands cannot start"
-            assert "--proc /proc" in sandbox[0], f"{where} does not try the sandbox's own /proc"
-        else:
-            assert "kernel.apparmor_restrict_unprivileged_userns=0" in sandbox[0], f"{where}: AppArmor refuses bubblewrap"
+        assert job["container"]["options"] == SANDBOX_OPTIONS, f"{where}: bubblewrap cannot start in this container"
+        # bubblewrap creates placeholders in the workspace, inside a user namespace that maps only root.
+        chown = sandbox[0].find('chown -R root:root "$GITHUB_WORKSPACE"')
+        assert -1 < chown < sandbox[0].find("bwrap --unshare-user"), f"{where}: the agent's commands cannot start"
+        assert "--proc /proc" in sandbox[0], f"{where} does not try the sandbox's own /proc"
     assert seen == {("factory-qa.yml", "triage"), ("factory-fix.yml", "fix"), ("factory-review.yml", "review")}
+
+
+def test_agent_workspaces_are_outside_the_denied_directories() -> None:
+    # A deny wins over Read(./**). On the runner itself the workspace is /home/runner/work/..., so
+    # Read(//home/**) refused the reviewer every file; in a container it is /__w/....
+    for path, _, name, job, step in _agent_steps():
+        denied = _tool_rules(step["with"]["claude_args"], ("--disallowedTools", "--disallowed-tools"))
+        assert {"Read(//home/**)", "Read(~/**)"} <= set(denied), f"{path.name}: job {name}"
+        assert "container" in job, f"{path.name}: the agent of job {name} cannot read its own workspace"
+        assert job["env"]["HOME"] == "/root", f"{path.name}: job {name}"
 
 
 def test_only_agent_jobs_loosen_their_container() -> None:
@@ -403,8 +410,6 @@ def test_only_agent_jobs_loosen_their_container() -> None:
 def test_agent_steps_in_the_playwright_image_bring_their_own_bun() -> None:
     seen = set()
     for path, _, name, job, step in _agent_steps():
-        if "container" not in job:
-            continue
         seen.add((path.name, name))
         where = f"{path.name}: job {name}"
         before = job["steps"][: job["steps"].index(step)]
@@ -413,7 +418,7 @@ def test_agent_steps_in_the_playwright_image_bring_their_own_bun() -> None:
         assert step["with"].get("path_to_bun_executable") == "${{ steps.bun.outputs.path }}", (
             f"{where} leaves the action to install Bun"
         )
-    assert seen == {("factory-qa.yml", "triage"), ("factory-fix.yml", "fix")}
+    assert seen == {("factory-qa.yml", "triage"), ("factory-fix.yml", "fix"), ("factory-review.yml", "review")}
 
 
 def test_agents_cannot_run_the_scripts_they_write() -> None:
@@ -694,7 +699,7 @@ def test_reviewer_agent_arguments_are_pinned() -> None:
 def test_review_job_reads_the_pull_request_and_runs_none_of_it() -> None:
     job = _review_jobs()["review"]
     assert job["permissions"] == {"actions": "read", "contents": "read", "issues": "read", "pull-requests": "read"}
-    assert job["environment"] == AGENT_ENVIRONMENT and "container" not in job
+    assert job["environment"] == AGENT_ENVIRONMENT
     steps = job["steps"]
     runs = " ".join(_runs(steps))
     for forbidden in ("pytest", "tools.factory.review evidence", "tools.factory.review post", "build_docs", "package_site"):
