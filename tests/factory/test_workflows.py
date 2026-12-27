@@ -382,6 +382,9 @@ def test_agent_jobs_install_and_try_the_sandbox_first() -> None:
         assert "bubblewrap" in sandbox[0] and "\nbwrap " in sandbox[0], f"{where} does not try bubblewrap"
         if "container" in job:
             assert job["container"]["options"] == SANDBOX_OPTIONS, f"{where}: bubblewrap cannot start in this container"
+            # bubblewrap creates placeholders in the workspace, inside a user namespace that maps only root.
+            chown = sandbox[0].find('chown -R root:root "$GITHUB_WORKSPACE"')
+            assert -1 < chown < sandbox[0].find("bwrap --unshare-user"), f"{where}: the agent's commands cannot start"
         else:
             assert "kernel.apparmor_restrict_unprivileged_userns=0" in sandbox[0], f"{where}: AppArmor refuses bubblewrap"
     assert seen == {("factory-qa.yml", "triage"), ("factory-fix.yml", "fix"), ("factory-review.yml", "review")}
