@@ -12,7 +12,7 @@
     "assets/icon/icon-light.png": "2294849faa90739491a5892d1476746872ec31fee567e3fa99780ceb957c3eea",
     "assets/icon/icon-tile-512.png": "e7b3368c8595e8d736f160af0ce8248a42c8d53616903a448c93dee3596a796b",
     "css/docs.css": "c7369078cfe2083692c56066351a24182c2c4d80a5a4cd46005cf2fd57cf53a8",
-    "css/landing.css": "119131af5790e9899aa66c1f3c923aa9d8a856ce6391c1c33404898f26e621b7",
+    "css/landing.css": "2649412e5f17c122df7cebfe6aaa6614c1b08d70447daf3e2a9842bc550c28ea",
     "css/site.css": "5d8ed99d71369a108517476162ba4846d0b84a169734332247e63c4174321696",
     "index.html": "a3ebd45e9932c215c2105495be0f57f1303a444f962ed8a48f36f5cc3ac7dc88",
     "js/site.js": "baa4eb6bd5423f6eaaa5ce3bcf4c3076ee7f1558ee958b6fd56470972dd7e9d4",
@@ -20,15 +20,15 @@
     "uv.lock": "787d4c6f51542a4678fe6746656e6ae0fd877f027e2b1a73adec339b501b0c99"
   },
   "outputs": {
-    "apple-touch-icon.png": "bdcfe9167700ca1606b002dfa3dffa65843653f6ce04de647612c21285afea04",
-    "assets/og.png": "8450b20ecd25688fbda6818cc4c50ff4a954101796faaa613d3548fd418ce9aa",
+    "apple-touch-icon.png": "df0b83730d68ae88460c71cd1985edbaf070eec1a797a3c6e74face4b624aea1",
+    "assets/og.png": "ceccd32407e32cb654eb6e938a415fae9d04ed7980823cf10516e70d506b3ec6",
     "favicon.png": "925c21bc64fc4712e3d6640ac7c019d6d11c2c6ed4e73a8c5a00db0ad1c7e98a"
   },
   "renderer": {
-    "architecture": "arm64",
+    "architecture": "x86_64",
     "chromium": "156.0.8078.4",
     "pillow": "12.3.0",
-    "platform": "Darwin",
+    "platform": "Linux",
     "playwright": "1.64.0"
   },
   "schema": 1
