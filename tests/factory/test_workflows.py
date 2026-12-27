@@ -35,8 +35,9 @@ ENV_SCRUB = "CLAUDE_CODE_SUBPROCESS_ENV_SCRUB"
 # path (the first QA dry run). Re-pin it with the action.
 AGENT_BUN = "bun@1.3.14"
 # What bubblewrap needs in a container: SYS_ADMIN for its namespaces, and neither Docker's seccomp
-# profile (no pivot_root) nor its AppArmor profile (no mount). Less than --privileged.
-SANDBOX_OPTIONS = "--ipc=host --cap-add=SYS_ADMIN --security-opt seccomp=unconfined --security-opt apparmor=unconfined"
+# profile (no pivot_root) nor its AppArmor profile (no mount), nor its masks over /proc (the kernel
+# refuses a new /proc in a user namespace while the old one is partly hidden). Less than --privileged.
+SANDBOX_OPTIONS = "--ipc=host --cap-add=SYS_ADMIN --security-opt seccomp=unconfined --security-opt apparmor=unconfined --security-opt systempaths=unconfined"
 SETUP_UV = "astral-sh/setup-uv"
 # v10.2.0, the tag validate.yml uses, by the commit it names (D39): a moved tag cannot change what
 # runs next to a write token or the App token.
@@ -385,6 +386,7 @@ def test_agent_jobs_install_and_try_the_sandbox_first() -> None:
             # bubblewrap creates placeholders in the workspace, inside a user namespace that maps only root.
             chown = sandbox[0].find('chown -R root:root "$GITHUB_WORKSPACE"')
             assert -1 < chown < sandbox[0].find("bwrap --unshare-user"), f"{where}: the agent's commands cannot start"
+            assert "--proc /proc" in sandbox[0], f"{where} does not try the sandbox's own /proc"
         else:
             assert "kernel.apparmor_restrict_unprivileged_userns=0" in sandbox[0], f"{where}: AppArmor refuses bubblewrap"
     assert seen == {("factory-qa.yml", "triage"), ("factory-fix.yml", "fix"), ("factory-review.yml", "review")}

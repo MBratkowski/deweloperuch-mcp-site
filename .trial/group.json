@@ -1,0 +1,482 @@
+[
+  {
+    "breakpoints": [
+      720,
+      760
+    ],
+    "check": "axe",
+    "engines": [
+      "firefox"
+    ],
+    "findings": [
+      {
+        "box": [
+          40,
+          1013,
+          310,
+          42
+        ],
+        "cell": {
+          "engine": "firefox",
+          "height": 900,
+          "mode": "default",
+          "page": "landing",
+          "width": 390
+        },
+        "check": "axe",
+        "measurement": "color-contrast: Elements must meet minimum color contrast ratio thresholds",
+        "selector": ".chat-answer"
+      },
+      {
+        "box": [
+          40,
+          948,
+          334,
+          42
+        ],
+        "cell": {
+          "engine": "firefox",
+          "height": 900,
+          "mode": "default",
+          "page": "landing",
+          "width": 414
+        },
+        "check": "axe",
+        "measurement": "color-contrast: Elements must meet minimum color contrast ratio thresholds",
+        "selector": ".chat-answer"
+      },
+      {
+        "box": [
+          40,
+          835,
+          639,
+          21
+        ],
+        "cell": {
+          "engine": "firefox",
+          "height": 900,
+          "mode": "default",
+          "page": "landing",
+          "width": 719
+        },
+        "check": "axe",
+        "measurement": "color-contrast: Elements must meet minimum color contrast ratio thresholds",
+        "selector": ".chat-answer"
+      },
+      {
+        "box": [
+          48,
+          1327,
+          625,
+          21
+        ],
+        "cell": {
+          "engine": "firefox",
+          "height": 900,
+          "mode": "default",
+          "page": "landing",
+          "width": 721
+        },
+        "check": "axe",
+        "measurement": "color-contrast: Elements must meet minimum color contrast ratio thresholds",
+        "selector": ".chat-answer"
+      }
+    ],
+    "fingerprint": "8f068236adaa",
+    "mode": "default",
+    "note": "",
+    "page": "landing",
+    "selector": ".chat-answer",
+    "severity": "S2",
+    "widths": [
+      390,
+      414,
+      719,
+      721
+    ]
+  },
+  {
+    "breakpoints": [
+      720,
+      760
+    ],
+    "check": "axe",
+    "engines": [
+      "firefox"
+    ],
+    "findings": [
+      {
+        "box": [
+          49,
+          897,
+          301,
+          60
+        ],
+        "cell": {
+          "engine": "firefox",
+          "height": 900,
+          "mode": "default",
+          "page": "landing",
+          "width": 390
+        },
+        "check": "axe",
+        "measurement": "color-contrast: Elements must meet minimum color contrast ratio thresholds",
+        "selector": ".chat-question"
+      },
+      {
+        "box": [
+          52,
+          832,
+          322,
+          60
+        ],
+        "cell": {
+          "engine": "firefox",
+          "height": 900,
+          "mode": "default",
+          "page": "landing",
+          "width": 414
+        },
+        "check": "axe",
+        "measurement": "color-contrast: Elements must meet minimum color contrast ratio thresholds",
+        "selector": ".chat-question"
+      },
+      {
+        "box": [
+          222,
+          740,
+          457,
+          39
+        ],
+        "cell": {
+          "engine": "firefox",
+          "height": 900,
+          "mode": "default",
+          "page": "landing",
+          "width": 719
+        },
+        "check": "axe",
+        "measurement": "color-contrast: Elements must meet minimum color contrast ratio thresholds",
+        "selector": ".chat-question"
+      },
+      {
+        "box": [
+          216,
+          1228,
+          457,
+          39
+        ],
+        "cell": {
+          "engine": "firefox",
+          "height": 900,
+          "mode": "default",
+          "page": "landing",
+          "width": 721
+        },
+        "check": "axe",
+        "measurement": "color-contrast: Elements must meet minimum color contrast ratio thresholds",
+        "selector": ".chat-question"
+      }
+    ],
+    "fingerprint": "dfc5475c195b",
+    "mode": "default",
+    "note": "",
+    "page": "landing",
+    "selector": ".chat-question",
+    "severity": "S2",
+    "widths": [
+      390,
+      414,
+      719,
+      721
+    ]
+  },
+  {
+    "breakpoints": [
+      720,
+      760
+    ],
+    "check": "axe",
+    "engines": [
+      "firefox"
+    ],
+    "findings": [
+      {
+        "box": [
+          181,
+          976,
+          43,
+          18
+        ],
+        "cell": {
+          "engine": "firefox",
+          "height": 900,
+          "mode": "default",
+          "page": "landing",
+          "width": 390
+        },
+        "check": "axe",
+        "measurement": "color-contrast: Elements must meet minimum color contrast ratio thresholds",
+        "selector": ".chip-state"
+      },
+      {
+        "box": [
+          181,
+          911,
+          43,
+          18
+        ],
+        "cell": {
+          "engine": "firefox",
+          "height": 900,
+          "mode": "default",
+          "page": "landing",
+          "width": 414
+        },
+        "check": "axe",
+        "measurement": "color-contrast: Elements must meet minimum color contrast ratio thresholds",
+        "selector": ".chip-state"
+      },
+      {
+        "box": [
+          181,
+          798,
+          43,
+          18
+        ],
+        "cell": {
+          "engine": "firefox",
+          "height": 900,
+          "mode": "default",
+          "page": "landing",
+          "width": 719
+        },
+        "check": "axe",
+        "measurement": "color-contrast: Elements must meet minimum color contrast ratio thresholds",
+        "selector": ".chip-state"
+      },
+      {
+        "box": [
+          189,
+          1288,
+          43,
+          18
+        ],
+        "cell": {
+          "engine": "firefox",
+          "height": 900,
+          "mode": "default",
+          "page": "landing",
+          "width": 721
+        },
+        "check": "axe",
+        "measurement": "color-contrast: Elements must meet minimum color contrast ratio thresholds",
+        "selector": ".chip-state"
+      }
+    ],
+    "fingerprint": "30b6085c736b",
+    "mode": "default",
+    "note": "",
+    "page": "landing",
+    "selector": ".chip-state",
+    "severity": "S2",
+    "widths": [
+      390,
+      414,
+      719,
+      721
+    ]
+  },
+  {
+    "breakpoints": [
+      720,
+      760
+    ],
+    "check": "axe",
+    "engines": [
+      "firefox"
+    ],
+    "findings": [
+      {
+        "box": [
+          40,
+          969,
+          195,
+          32
+        ],
+        "cell": {
+          "engine": "firefox",
+          "height": 900,
+          "mode": "default",
+          "page": "landing",
+          "width": 390
+        },
+        "check": "axe",
+        "measurement": "color-contrast: Elements must meet minimum color contrast ratio thresholds",
+        "selector": ".tool-chip"
+      },
+      {
+        "box": [
+          40,
+          904,
+          195,
+          32
+        ],
+        "cell": {
+          "engine": "firefox",
+          "height": 900,
+          "mode": "default",
+          "page": "landing",
+          "width": 414
+        },
+        "check": "axe",
+        "measurement": "color-contrast: Elements must meet minimum color contrast ratio thresholds",
+        "selector": ".tool-chip"
+      },
+      {
+        "box": [
+          40,
+          791,
+          195,
+          32
+        ],
+        "cell": {
+          "engine": "firefox",
+          "height": 900,
+          "mode": "default",
+          "page": "landing",
+          "width": 719
+        },
+        "check": "axe",
+        "measurement": "color-contrast: Elements must meet minimum color contrast ratio thresholds",
+        "selector": ".tool-chip"
+      },
+      {
+        "box": [
+          48,
+          1281,
+          195,
+          32
+        ],
+        "cell": {
+          "engine": "firefox",
+          "height": 900,
+          "mode": "default",
+          "page": "landing",
+          "width": 721
+        },
+        "check": "axe",
+        "measurement": "color-contrast: Elements must meet minimum color contrast ratio thresholds",
+        "selector": ".tool-chip"
+      }
+    ],
+    "fingerprint": "9778d05e42cc",
+    "mode": "default",
+    "note": "",
+    "page": "landing",
+    "selector": ".tool-chip",
+    "severity": "S2",
+    "widths": [
+      390,
+      414,
+      719,
+      721
+    ]
+  },
+  {
+    "breakpoints": [
+      720,
+      760
+    ],
+    "check": "axe",
+    "engines": [
+      "firefox"
+    ],
+    "findings": [
+      {
+        "box": [
+          155,
+          1014,
+          39,
+          19
+        ],
+        "cell": {
+          "engine": "firefox",
+          "height": 900,
+          "mode": "default",
+          "page": "landing",
+          "width": 390
+        },
+        "check": "axe",
+        "measurement": "color-contrast: Elements must meet minimum color contrast ratio thresholds",
+        "selector": "strong"
+      },
+      {
+        "box": [
+          155,
+          949,
+          39,
+          19
+        ],
+        "cell": {
+          "engine": "firefox",
+          "height": 900,
+          "mode": "default",
+          "page": "landing",
+          "width": 414
+        },
+        "check": "axe",
+        "measurement": "color-contrast: Elements must meet minimum color contrast ratio thresholds",
+        "selector": "strong"
+      },
+      {
+        "box": [
+          155,
+          836,
+          39,
+          19
+        ],
+        "cell": {
+          "engine": "firefox",
+          "height": 900,
+          "mode": "default",
+          "page": "landing",
+          "width": 719
+        },
+        "check": "axe",
+        "measurement": "color-contrast: Elements must meet minimum color contrast ratio thresholds",
+        "selector": "strong"
+      },
+      {
+        "box": [
+          163,
+          1328,
+          39,
+          19
+        ],
+        "cell": {
+          "engine": "firefox",
+          "height": 900,
+          "mode": "default",
+          "page": "landing",
+          "width": 721
+        },
+        "check": "axe",
+        "measurement": "color-contrast: Elements must meet minimum color contrast ratio thresholds",
+        "selector": "strong"
+      }
+    ],
+    "fingerprint": "aff2493751e7",
+    "mode": "default",
+    "note": "",
+    "page": "landing",
+    "selector": "strong",
+    "severity": "S2",
+    "widths": [
+      390,
+      414,
+      719,
+      721
+    ]
+  }
+]
