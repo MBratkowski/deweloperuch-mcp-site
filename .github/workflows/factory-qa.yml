@@ -376,7 +376,12 @@ jobs:
         run: |
           apt-get update -qq
           apt-get install -y -qq --no-install-recommends bubblewrap socat
-          bwrap --ro-bind / / --dev /dev --unshare-pid true
+          # The checkout belongs to the runner's user, and bwrap's user namespace maps only root: it
+          # could not create its placeholders in the workspace, and every command of the agent failed.
+          chown -R root:root "$GITHUB_WORKSPACE"
+          check="$GITHUB_WORKSPACE/.sandbox-check"
+          bwrap --unshare-user --unshare-pid --ro-bind / / --dev /dev --bind "$GITHUB_WORKSPACE" "$GITHUB_WORKSPACE" --ro-bind /dev/null "$check" true
+          rm "$check"
       # The action installs Bun with setup-bun, which needs unzip, and this image has none: install the
       # version the pinned action installs from npm (Node.js is in the image) and pass its path.
       - name: Install Bun
