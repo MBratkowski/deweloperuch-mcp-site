@@ -4,8 +4,8 @@ Runs in factory-fix.yml's publish job, a fresh checkout of main that executes no
 The agent's commits arrive as a git bundle and are never pushed: they are fetched into a private
 ref, and this module builds one commit of its own from the fix's tree (`git commit-tree`, on the
 base or on the pull request's current head), with the factory as author and committer and a message
-rendered from the validated report. Only that commit is fenced, scanned (every blob that differs
-from its parent, text and binary, and its message) and pushed, so nothing the agent wrote into
+rendered from the validated report. Only that commit is fenced, scanned (every line it adds to
+a blob of its parent, text and binary, and its message) and pushed, so nothing the agent wrote into
 intermediate commits, author fields or messages leaves the job. The report, the proof and the
 images come from the fix job, which ran the agent's code, so they are data: the report is validated
 again, proof output is neutralised, images must be PNG files, and everything is scanned for secret
@@ -40,6 +40,7 @@ import sys
 import tempfile
 import textwrap
 import urllib.parse
+from collections import Counter
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
@@ -481,6 +482,17 @@ def _blob(repo: Path, commit: str, path: str) -> bytes | None:
     return _git_bytes(repo, "cat-file", "blob", fields[2])
 
 
+def _new_secret_line(before: bytes, after: bytes) -> bool:
+    """Whether `after` holds a secret-shaped line that `before` does not, or more copies of one.
+    Lines of the parent are published already: the tests plant fake tokens, and scanning whole
+    files would refuse every fix to those files (#64)."""
+
+    def shaped(blob: bytes) -> Counter[str]:
+        return Counter(line for line in blob.decode(errors="replace").split("\n") if secret_shape(line))
+
+    return bool(shaped(after) - shaped(before))
+
+
 def _shown(path: str) -> str:
     """A path for a message: bytes that are not UTF-8 as \\x escapes."""
     return path.encode("utf-8", "surrogateescape").decode("utf-8", "backslashreplace")
@@ -500,8 +512,8 @@ def secret_findings(
     images: Mapping[str, Path],
 ) -> list[str]:
     """Where secret-shaped text sits in what this attempt would publish: the commit message, every
-    file name and every blob (text or binary) that differs between the commit and its parent, the
-    report, the proof and the images. The agent's own commits, authors and messages are never
+    file name and every line the commit adds to a blob (text or binary) of its parent, the report,
+    the proof and the images. The agent's own commits, authors and messages are never
     pushed, so they need no scan."""
     found: list[str] = []
 
@@ -520,8 +532,14 @@ def secret_findings(
             # Fail closed: a file the scan cannot read could hold anything.
             found.append(f"a file the scan could not read ({_line(_shown(path), 120)})")
             continue
-        if blob is not None:
-            check(_shown(path), blob.decode(errors="replace"))
+        if blob is None:
+            continue
+        try:
+            before = _blob(repo, parent, path) or b""
+        except _Unreadable:  # a new file: every line of it is new
+            before = b""
+        if _new_secret_line(before, blob):
+            found.append(_shown(path))
     check("the report", json.dumps(report.to_json()))
     if proof is not None:
         check("the proof", json.dumps(proof.to_json()))
