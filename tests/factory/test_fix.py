@@ -1044,6 +1044,32 @@ def test_publish_refuses_secret_shaped_text_before_push(where: str, tmp_path: Pa
     assert labels_added(gh, 7) == ["factory:needs-human"]
 
 
+PLANTED = 'PLANTED = "ghp_planted"\n'
+
+
+@pytest.mark.parametrize(
+    ("after", "leaks"),
+    [
+        (PLANTED + "x = 2\n", False),  # already in the parent: published before this attempt
+        (PLANTED + 'NEW = "ghs_other"\n', True),
+        ('PLANTED = "ghp_changed"\n', True),
+        (PLANTED * 2, True),  # a second copy is new text
+    ],
+)
+def test_the_secret_scan_counts_only_lines_the_attempt_adds(after: str, leaks: bool, tmp_path: Path) -> None:
+    """#64: a test file with a planted fake token could not be fixed, whatever the fix changed."""
+    repo = tmp_path / "repo"
+    git("init", "-q", str(repo))
+    commits = []
+    for text in (PLANTED + "x = 1\n", after):
+        write(repo, {"tests/test_a.py": text})
+        git("add", "-A", cwd=repo)
+        git("commit", "-q", "-m", "Step", cwd=repo)
+        commits.append(git("rev-parse", "HEAD", cwd=repo))
+    found = fix_publish.secret_findings(repo, commits[0], commits[1], "Fix", REPORT, None, {})
+    assert found == (["tests/test_a.py"] if leaks else [])
+
+
 def test_publish_scans_a_file_whose_name_is_not_utf8(tmp_path: Path) -> None:
     """D46: the blob scan reads a file whose name is not UTF-8 by its real bytes (a lossy decoding
     named no file and skipped it), so the secret it holds sends the issue to a person unpushed."""
