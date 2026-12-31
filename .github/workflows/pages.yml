@@ -58,7 +58,13 @@ jobs:
           ref: ${{ github.sha }}
       - name: Lighthouse
         run: |
-          npx --yes @lhci/cli@0.15.1 collect --config=./lighthouserc.json --url="$SITE" --url="${SITE}docs/"
+          # Chrome sometimes does not start on the runner (#75). Only the measuring is tried again,
+          # from scratch; the scores are asserted once.
+          for try in 1 2 3; do
+            npx --yes @lhci/cli@0.15.1 collect --config=./lighthouserc.json --url="$SITE" --url="${SITE}docs/" && break
+            [ "$try" -lt 3 ] || exit 1
+            echo "::warning::Lighthouse could not measure the pages (try $try of 3)"
+          done
           npx --yes @lhci/cli@0.15.1 assert --config=./lighthouserc.json
       - uses: actions/upload-artifact@v7
         if: always()
